@@ -1,14 +1,19 @@
 import os
 import json
+import time
+import glob
 import threading
 import queue
+from datetime import datetime
 from playwright.async_api import async_playwright
 from src.capture.js_templates import JS_SCRIPT
+from src.utils.helpers import sanitizar_nombre_archivo
 
 class PlaywrightCaptureThread(threading.Thread):
     def __init__(self, url, output_queue, video_dir="output_videos", trace_file="trace.zip", log_file="debug_playwright.log", 
                  modo="APIs de Red (HTTP)", navegador="Chromium", viewport_width=1280, viewport_height=720, ignore_ssl_errors=True,
-                 headless=False, record_video=True, record_trace=True, timeout=30, user_agent="", usar_cdp=False, puerto_cdp=9222,
+                 headless=False, record_video=True, record_trace=True, record_screenshots=False, screenshots_dir="output_screenshots",
+                 timeout=30, user_agent="", usar_cdp=False, puerto_cdp=9222,
                  storage_state=None, http_user="", http_password=""):
         super().__init__()
         self.url = url
@@ -24,6 +29,18 @@ class PlaywrightCaptureThread(threading.Thread):
         self.headless = headless
         self.record_video = record_video
         self.record_trace = record_trace
+        self.record_screenshots = record_screenshots
+        self.screenshots_dir = screenshots_dir
+        self.session_screenshots_dir = None
+        self.session_start_time = None
+        self._video_paths_conocidos = set()
+        self._step_uid_counter = 0
+        self._screenshot_counter = 0
+        self._screenshot_lock = None
+        self._pending_fill_task = None
+        self._last_fill_info = None
+        self._last_api_shot_time = 0.0
+        self._last_api_shot_path = None
         self.timeout = timeout
         self.user_agent = user_agent
         self.usar_cdp = usar_cdp
@@ -39,6 +56,65 @@ class PlaywrightCaptureThread(threading.Thread):
         
         self.input_queue = queue.Queue()
 
+    def _nuevo_step_uid(self):
+        self._step_uid_counter += 1
+        return f"step_{self._step_uid_counter}"
+
+    def _construir_ruta_screenshot(self, tipo_accion, descriptor=""):
+        self._screenshot_counter += 1
+        tipo_limpio = sanitizar_nombre_archivo(tipo_accion or "accion", max_len=18, fallback="accion")
+        desc_limpio = sanitizar_nombre_archivo(descriptor, max_len=32, fallback="")
+        sufijo = f"_{desc_limpio}" if desc_limpio else ""
+        nombre = f"paso_{self._screenshot_counter:03d}_{tipo_limpio}{sufijo}.png"
+        return os.path.join(self.session_screenshots_dir, nombre)
+
+    async def _tomar_screenshot(self, page_obj, ruta_destino):
+        if not self.record_screenshots or not page_obj or not ruta_destino:
+            return False
+        try:
+            if page_obj.is_closed():
+                return False
+            os.makedirs(os.path.dirname(ruta_destino), exist_ok=True)
+            async with self._screenshot_lock:
+                if page_obj.is_closed():
+                    return False
+                await page_obj.screenshot(path=ruta_destino, timeout=4000)
+            return os.path.exists(ruta_destino)
+        except Exception as err:
+            try:
+                with open(self.log_file, "a", encoding="utf-8") as f:
+                    f.write(f"[WARN] No se pudo capturar pantalla ({ruta_destino}): {err}\n")
+            except Exception:
+                pass
+            return False
+
+    async def _registrar_video_pagina(self, pg):
+        if not self.record_video or not pg:
+            return
+        try:
+            if pg.video:
+                vpath = await pg.video.path()
+                if vpath:
+                    self._video_paths_conocidos.add(os.path.abspath(vpath))
+        except Exception:
+            pass
+
+    async def _flush_pending_fill_screenshot(self):
+        """Si hay una captura debounced pendiente del último fill, la ejecuta de inmediato."""
+        task = self._pending_fill_task
+        info = self._last_fill_info
+        self._pending_fill_task = None
+        if task and not task.done():
+            task.cancel()
+        if info and info.get("pending") and self.record_screenshots:
+            info["pending"] = False
+            ok = await self._tomar_screenshot(info.get("page"), info.get("path"))
+            if ok:
+                self.output_queue.put(("screenshot_paso", {
+                    "step_uid": info["step_uid"],
+                    "screenshot_path": info["path"]
+                }))
+
     def run(self):
         import asyncio
         try:
@@ -51,7 +127,13 @@ class PlaywrightCaptureThread(threading.Thread):
     async def capturar_async(self):
         import asyncio
         try:
+            self.session_start_time = time.time()
+            self._screenshot_lock = asyncio.Lock()
             os.makedirs(self.video_dir, exist_ok=True)
+            if self.record_screenshots:
+                ts = datetime.now().strftime("%Y%m%d_%H%M%S")
+                self.session_screenshots_dir = os.path.join(self.screenshots_dir, f"sesion_{ts}")
+                os.makedirs(self.session_screenshots_dir, exist_ok=True)
             
             self.playwright = await async_playwright().start()
             
@@ -166,7 +248,41 @@ class PlaywrightCaptureThread(threading.Thread):
                                     f.write(f"Callback interceptar_respuesta: {datos.get('metodo')} {datos.get('url')[:60]}\n")
                             except Exception:
                                 pass
+
+                            step_uid = self._nuevo_step_uid()
+                            datos["step_uid"] = step_uid
                             self.output_queue.put(("peticion", datos))
+
+                            if self.record_screenshots and self.session_screenshots_dir and self.context:
+                                ahora = time.monotonic()
+                                if (ahora - self._last_api_shot_time) < 0.5 and self._last_api_shot_path:
+                                    ruta_reuso = self._last_api_shot_path
+                                    async def _reusar_api_shot(ruta_ref, uid_ref):
+                                        async with self._screenshot_lock:
+                                            pass
+                                        if os.path.exists(ruta_ref):
+                                            self.output_queue.put(("screenshot_paso", {
+                                                "step_uid": uid_ref,
+                                                "screenshot_path": ruta_ref
+                                            }))
+                                    asyncio.create_task(_reusar_api_shot(ruta_reuso, step_uid))
+                                else:
+                                    paginas_activas = [pg for pg in self.context.pages if not pg.is_closed()]
+                                    if paginas_activas:
+                                        ruta_shot = self._construir_ruta_screenshot(
+                                            datos.get("metodo", "api"),
+                                            datos.get("url", "").split("?")[0].rstrip("/").split("/")[-1]
+                                        )
+                                        self._last_api_shot_time = ahora
+                                        self._last_api_shot_path = ruta_shot
+                                        async def _capturar_api_async(pg_ref, ruta_ref, uid_ref):
+                                            ok = await self._tomar_screenshot(pg_ref, ruta_ref)
+                                            if ok:
+                                                self.output_queue.put(("screenshot_paso", {
+                                                    "step_uid": uid_ref,
+                                                    "screenshot_path": ruta_ref
+                                                }))
+                                        asyncio.create_task(_capturar_api_async(paginas_activas[-1], ruta_shot, step_uid))
                             
                         except Exception as e:
                             print(f"[WARN] Error en interceptar_respuesta: {e}")
@@ -238,7 +354,88 @@ class PlaywrightCaptureThread(threading.Thread):
                         except Exception:
                             pass
 
-                        self.output_queue.put(("accion_dom", datos))
+                        tipo_acc = datos.get("tipo_accion", "")
+                        sel_sug = datos.get("selector_sugerido", "")
+                        es_fill_consecutivo = (
+                            tipo_acc == "fill"
+                            and self._last_fill_info is not None
+                            and self._last_fill_info.get("selector") == sel_sug
+                        )
+
+                        if es_fill_consecutivo:
+                            step_uid = self._last_fill_info["step_uid"]
+                            datos["step_uid"] = step_uid
+                            self.output_queue.put(("accion_dom", datos))
+
+                            if self.record_screenshots and self.session_screenshots_dir and page_obj:
+                                if self._pending_fill_task and not self._pending_fill_task.done():
+                                    self._pending_fill_task.cancel()
+                                self._last_fill_info["page"] = page_obj
+                                self._last_fill_info["pending"] = True
+                                ruta_fill = self._last_fill_info["path"]
+
+                                async def _debounced_fill_shot(info_ref):
+                                    try:
+                                        await asyncio.sleep(0.35)
+                                        if not info_ref.get("pending"):
+                                            return
+                                        info_ref["pending"] = False
+                                        ok = await self._tomar_screenshot(info_ref.get("page"), info_ref.get("path"))
+                                        if ok:
+                                            self.output_queue.put(("screenshot_paso", {
+                                                "step_uid": info_ref["step_uid"],
+                                                "screenshot_path": info_ref["path"]
+                                            }))
+                                    except asyncio.CancelledError:
+                                        pass
+
+                                self._pending_fill_task = asyncio.create_task(_debounced_fill_shot(self._last_fill_info))
+                        else:
+                            # Si veníamos de un fill pendiente, capturarlo antes de registrar la siguiente acción
+                            await self._flush_pending_fill_screenshot()
+                            self._last_fill_info = None
+
+                            step_uid = self._nuevo_step_uid()
+                            datos["step_uid"] = step_uid
+
+                            if tipo_acc == "fill":
+                                ruta_fill = self._construir_ruta_screenshot("fill", datos.get("descriptor_legible", "")) if (self.record_screenshots and self.session_screenshots_dir) else None
+                                self._last_fill_info = {
+                                    "selector": sel_sug,
+                                    "step_uid": step_uid,
+                                    "path": ruta_fill,
+                                    "page": page_obj,
+                                    "pending": bool(ruta_fill)
+                                }
+                                self.output_queue.put(("accion_dom", datos))
+
+                                if ruta_fill and page_obj:
+                                    async def _debounced_fill_shot_init(info_ref):
+                                        try:
+                                            await asyncio.sleep(0.35)
+                                            if not info_ref.get("pending"):
+                                                return
+                                            info_ref["pending"] = False
+                                            ok = await self._tomar_screenshot(info_ref.get("page"), info_ref.get("path"))
+                                            if ok:
+                                                self.output_queue.put(("screenshot_paso", {
+                                                    "step_uid": info_ref["step_uid"],
+                                                    "screenshot_path": info_ref["path"]
+                                                }))
+                                        except asyncio.CancelledError:
+                                            pass
+
+                                    self._pending_fill_task = asyncio.create_task(_debounced_fill_shot_init(self._last_fill_info))
+                            else:
+                                self.output_queue.put(("accion_dom", datos))
+                                if self.record_screenshots and self.session_screenshots_dir and page_obj:
+                                    ruta_shot = self._construir_ruta_screenshot(tipo_acc, datos.get("descriptor_legible", ""))
+                                    ok = await self._tomar_screenshot(page_obj, ruta_shot)
+                                    if ok:
+                                        self.output_queue.put(("screenshot_paso", {
+                                            "step_uid": step_uid,
+                                            "screenshot_path": ruta_shot
+                                        }))
                     except Exception as err:
                         print(f"[WARN] Error parseando JSON de acción DOM: {err}")
 
@@ -256,12 +453,19 @@ class PlaywrightCaptureThread(threading.Thread):
             else:
                 page = await self.context.new_page()
             
-            def al_cerrar_pagina():
-                if self.context and len(self.context.pages) <= 1:
+            def al_cerrar_pagina(pagina_cerrada=None):
+                if not self.context:
+                    return
+                paginas_abiertas = [
+                    pg for pg in self.context.pages
+                    if pg != pagina_cerrada and not pg.is_closed()
+                ]
+                if len(paginas_abiertas) == 0:
                     self.output_queue.put(("status", "Página de navegación cerrada por el usuario."))
                     self.stop()
                 
-            page.on("close", lambda p: al_cerrar_pagina())
+            page.on("close", lambda p: al_cerrar_pagina(p))
+            await self._registrar_video_pagina(page)
 
             if self.modo == "Grabador DOM (Acciones)":
                 def al_detectar_descarga(download):
@@ -283,7 +487,8 @@ class PlaywrightCaptureThread(threading.Thread):
 
                 async def al_abrir_pagina(nueva_p):
                     try:
-                        nueva_p.on("close", lambda p: al_cerrar_pagina())
+                        nueva_p.on("close", lambda p: al_cerrar_pagina(p))
+                        await self._registrar_video_pagina(nueva_p)
                         nueva_p.on("download", al_detectar_descarga)
                         nueva_p.on("framenavigated", lambda f: asyncio.create_task(inyectar_en_frame(f)))
                         try:
@@ -294,13 +499,24 @@ class PlaywrightCaptureThread(threading.Thread):
                         pass
 
                 self.context.on("page", lambda p: asyncio.create_task(al_abrir_pagina(p)))
+            else:
+                async def al_abrir_pagina_api(nueva_p):
+                    try:
+                        nueva_p.on("close", lambda p: al_cerrar_pagina(p))
+                        await self._registrar_video_pagina(nueva_p)
+                    except Exception:
+                        pass
+
+                self.context.on("page", lambda p: asyncio.create_task(al_abrir_pagina_api(p)))
 
             
             if self.url and self.url.strip():
                 self.output_queue.put(("status", f"Navegando a {self.url}..."))
-                
+                nav_step_uid = None
                 if self.modo == "Grabador DOM (Acciones)":
+                    nav_step_uid = self._nuevo_step_uid()
                     nav_data = {
+                        "step_uid": nav_step_uid,
                         "tipo_accion": "navigation",
                         "tagName": "WINDOW",
                         "descriptor_legible": "Navegación Inicial",
@@ -318,6 +534,15 @@ class PlaywrightCaptureThread(threading.Thread):
                 except Exception as err:
                     self.output_queue.put(("status", f"Advertencia navegación: {err}"))
                     print(f"[WARN] Error al ir a la página inicial: {err}")
+
+                if self.modo == "Grabador DOM (Acciones)" and nav_step_uid and self.record_screenshots and self.session_screenshots_dir:
+                    ruta_nav = self._construir_ruta_screenshot("navigation", "navegacion_inicial")
+                    ok_nav = await self._tomar_screenshot(page, ruta_nav)
+                    if ok_nav:
+                        self.output_queue.put(("screenshot_paso", {
+                            "step_uid": nav_step_uid,
+                            "screenshot_path": ruta_nav
+                        }))
             else:
                 self.output_queue.put(("status", "Conectado al navegador. Listo para capturar peticiones..."))
 
@@ -430,8 +655,23 @@ class PlaywrightCaptureThread(threading.Thread):
     async def cerrar_todo_async(self):
         self.output_queue.put(("status", "Guardando traza y cerrando navegador..."))
         try:
+            await self._flush_pending_fill_screenshot()
+        except Exception:
+            pass
+
+        try:
+            if self.context and self.record_video:
+                for pg in list(self.context.pages):
+                    await self._registrar_video_pagina(pg)
+        except Exception:
+            pass
+
+        trace_guardada = None
+        try:
             if self.context and self.record_trace:
                 await self.context.tracing.stop(path=self.trace_file)
+                if os.path.exists(self.trace_file):
+                    trace_guardada = os.path.abspath(self.trace_file)
         except Exception as e:
             print(f"[WARN] Error guardando traza: {e}")
 
@@ -445,5 +685,25 @@ class PlaywrightCaptureThread(threading.Thread):
         except Exception as e:
             print(f"[WARN] Error cerrando Playwright: {e}")
 
+        videos_sesion = []
+        try:
+            for vp in self._video_paths_conocidos:
+                if vp and os.path.exists(vp) and os.path.getsize(vp) > 0:
+                    videos_sesion.append(vp)
+            if self.record_video and self.video_dir and os.path.exists(self.video_dir) and self.session_start_time:
+                for cand in glob.glob(os.path.join(self.video_dir, "*.webm")):
+                    cand_abs = os.path.abspath(cand)
+                    if cand_abs not in videos_sesion and os.path.getmtime(cand_abs) >= (self.session_start_time - 2.0):
+                        if os.path.getsize(cand_abs) > 0:
+                            videos_sesion.append(cand_abs)
+            videos_sesion.sort(key=lambda p: os.path.getmtime(p))
+        except Exception:
+            pass
+
+        self.output_queue.put(("sesion_artefactos", {
+            "videos": videos_sesion,
+            "trace": trace_guardada,
+            "screenshots_dir": self.session_screenshots_dir if (self.session_screenshots_dir and os.path.exists(self.session_screenshots_dir)) else None
+        }))
         self.output_queue.put(("status", "Captura detenida. Recursos liberados."))
         self.output_queue.put(("finalizado", None))

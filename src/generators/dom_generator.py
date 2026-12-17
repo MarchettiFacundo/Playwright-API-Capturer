@@ -1,6 +1,7 @@
 import os
 import json
 import re
+from src.utils.helpers import sanitizar_nombre_archivo
 
 def resolver_locator_playwright(selector):
     """
@@ -67,7 +68,7 @@ def selector_a_lambda_str(selector_str):
         return f"lambda p: p.get_by_text({repr(val)})"
     return f"lambda p: p.locator({repr(s)})"
 
-def generar_script_automatizacion_dom(acciones_seleccionadas, nombre_archivo="automatizacion_dom.py", parametrizar=False, storage_state="", incluir_trace=False, ruta_trace="trace_automatizacion.zip", incluir_video=False, dir_video="videos_automatizacion", modo_resiliente=True, http_user="", http_password=""):
+def generar_script_automatizacion_dom(acciones_seleccionadas, nombre_archivo="automatizacion_dom.py", parametrizar=False, storage_state="", incluir_trace=False, ruta_trace="trace_automatizacion.zip", incluir_video=False, dir_video="videos_automatizacion", incluir_screenshots=False, dir_screenshots="capturas_automatizacion", modo_resiliente=True, http_user="", http_password=""):
     """
     Genera un script ejecutable de Playwright en Python que automatiza secuencialmente
     las acciones e interacciones grabadas sobre el DOM (clics, ingresos de texto, aserciones, etc.).
@@ -81,7 +82,7 @@ def generar_script_automatizacion_dom(acciones_seleccionadas, nombre_archivo="au
     codigo.append("import time")
     codigo.append("import re")
     tiene_archivos = any(a.get("tipo_accion") in ("upload", "file_upload", "download") for a in acciones_seleccionadas)
-    if parametrizar or es_resiliente or (http_user and http_password) or tiene_archivos or incluir_video:
+    if parametrizar or es_resiliente or (http_user and http_password) or tiene_archivos or incluir_video or incluir_screenshots:
         codigo.append("import os")
     codigo.append("")
 
@@ -364,6 +365,8 @@ def generar_script_automatizacion_dom(acciones_seleccionadas, nombre_archivo="au
     codigo.append("        page = context.new_page()")
     
     codigo.append(f"        page.set_default_timeout({timeout_val})  # Timeout adaptativo por acción")
+    if incluir_screenshots:
+        codigo.append(f"        os.makedirs({repr(dir_screenshots)}, exist_ok=True)")
     codigo.append("")
     
     for idx, accion in enumerate(acciones_seleccionadas):
@@ -703,6 +706,15 @@ def generar_script_automatizacion_dom(acciones_seleccionadas, nombre_archivo="au
                 codigo.append("        except Exception as exc_dl:")
                 codigo.append(f"            raise RuntimeError(f\"Error al descargar archivo en '{desc}': {{exc_dl}}\")")
         
+        if incluir_screenshots:
+            tipo_l = sanitizar_nombre_archivo(tipo or "paso", max_len=18, fallback="paso")
+            desc_l = sanitizar_nombre_archivo(desc or "", max_len=28, fallback="")
+            nombre_shot = f"paso_{idx + 1:02d}_{tipo_l}" + (f"_{desc_l}" if desc_l else "") + ".png"
+            codigo.append("        try:")
+            codigo.append(f"            page.screenshot(path=os.path.join({repr(dir_screenshots)}, {repr(nombre_shot)}))")
+            codigo.append("        except Exception:")
+            codigo.append("            pass")
+
         codigo.append("        time.sleep(0.15)  # Pausa ágil entre pasos")
         codigo.append("")
 
@@ -749,6 +761,9 @@ def generar_lista_selectores_json(acciones_seleccionadas, nombre_archivo="select
     Exporta la lista de acciones y elementos seleccionados en formato JSON estructurado
     con todos los metadatos y selectores alternativos.
     """
+    dir_padre = os.path.dirname(nombre_archivo)
+    if dir_padre:
+        os.makedirs(dir_padre, exist_ok=True)
     with open(nombre_archivo, "w", encoding="utf-8") as f:
         json.dump(acciones_seleccionadas, f, indent=4, ensure_ascii=False)
     return json.dumps(acciones_seleccionadas, indent=4, ensure_ascii=False)
@@ -808,11 +823,18 @@ def generar_reporte_selectores_txt(acciones_seleccionadas, nombre_archivo="repor
             
             if accion.get("xpath"):
                 lineas.append(f"    * Por XPath: {accion['xpath']}")
+
+        captura_ref = accion.get("captura_relativa") or accion.get("screenshot_path")
+        if captura_ref:
+            lineas.append(f"  - Captura de pantalla: {captura_ref}")
                 
         lineas.append("-" * 75)
         lineas.append("")
         
     contenido = "\n".join(lineas)
+    dir_padre = os.path.dirname(nombre_archivo)
+    if dir_padre:
+        os.makedirs(dir_padre, exist_ok=True)
     with open(nombre_archivo, "w", encoding="utf-8") as f:
         f.write(contenido)
     return contenido

@@ -9,10 +9,13 @@ en un navegador real en vivo para inspeccionar el DOM y extraer:
 - Selectores alternativos de contingencia
 """
 
+import os
 import time
 import re
+from datetime import datetime
 from typing import List, Dict, Any, Callable, Optional
 from playwright.sync_api import sync_playwright
+from src.utils.helpers import sanitizar_nombre_archivo
 
 JS_EXTRACCION_DOM = r"""
 (el) => {
@@ -315,17 +318,39 @@ def enriquecer_pasos_dom(
     callback_progreso: Optional[Callable[[int, int, str], None]] = None,
     headless: bool = False,
     timeout_ms: int = 6000,
-    storage_state: str = ""
+    storage_state: str = "",
+    record_screenshots: bool = False,
+    screenshots_dir: str = ""
 ) -> List[Dict[str, Any]]:
     """
     Ejecuta el auto-replay de las acciones en un navegador vivo de Playwright,
     extrayendo outerHTML, ancestros y XPath para cada paso con soporte adaptativo para SAP.
+    Si record_screenshots=True, guarda además una captura PNG por cada paso reproducido.
     Retorna la lista de acciones enriquecidas.
     """
     if not acciones:
         return acciones
 
     total = len(acciones)
+    session_shots_dir = ""
+    if record_screenshots and screenshots_dir:
+        ts = datetime.now().strftime("%Y%m%d_%H%M%S")
+        session_shots_dir = os.path.join(screenshots_dir, f"replay_{ts}")
+        os.makedirs(session_shots_dir, exist_ok=True)
+
+    def _capturar_paso_replay(page_ref, idx_paso, tipo_acc, desc_acc, accion_dict):
+        if not session_shots_dir:
+            return
+        try:
+            tipo_l = sanitizar_nombre_archivo(tipo_acc or "paso", max_len=18, fallback="paso")
+            desc_l = sanitizar_nombre_archivo(desc_acc or "", max_len=30, fallback="")
+            suf = f"_{desc_l}" if desc_l else ""
+            ruta = os.path.join(session_shots_dir, f"paso_{idx_paso + 1:03d}_{tipo_l}{suf}.png")
+            page_ref.screenshot(path=ruta, timeout=4000)
+            if os.path.exists(ruta):
+                accion_dict["screenshot_path"] = ruta
+        except Exception as ex_shot:
+            print(f"[ENRICH] No se pudo capturar pantalla en paso {idx_paso + 1}: {ex_shot}")
 
     # Detección inteligente de entorno SAP ITS
     es_sap = any(
@@ -373,6 +398,7 @@ def enriquecer_pasos_dom(
                             page.wait_for_timeout(400)
                         cerrar_modales_emergentes(page)
                         accion["outerHTML"] = page.content()[:3000]
+                        _capturar_paso_replay(page, idx, tipo, desc, accion)
                     except Exception as ex:
                         print(f"[ENRICH] Error en navegación ({url}): {ex}")
                 continue
@@ -504,6 +530,8 @@ def enriquecer_pasos_dom(
                     cerrar_modales_emergentes(page)
                 else:
                     page.wait_for_timeout(250)
+
+                _capturar_paso_replay(page, idx, tipo, desc, accion)
 
             except Exception as ex_accion:
                 print(f"[ENRICH] Advertencia al ejecutar paso {idx + 1} ({desc}): {ex_accion}")

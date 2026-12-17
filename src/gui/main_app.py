@@ -12,6 +12,7 @@ import glob
 import subprocess
 import base64
 import io
+from datetime import datetime
 from PIL import Image, ImageTk
 
 from src.utils.helpers import (
@@ -39,6 +40,7 @@ from src.generators.dom_generator import (
     generar_lista_selectores_json,
     generar_reporte_selectores_txt
 )
+from src.generators.bundle_exporter import exportar_paquete_completo
 from src.utils.html_parser_utils import parsear_elemento_devtools, enriquecer_accion_con_datos_html
 
 class CapturaApp:
@@ -70,9 +72,16 @@ class CapturaApp:
             os.makedirs(self.output_base_dir, exist_ok=True)
             
         self.video_dir = os.path.join(self.output_base_dir, "output_videos")
+        self.screenshots_dir = os.path.join(self.output_base_dir, "output_screenshots")
         self.trace_file = os.path.join(self.output_base_dir, "trace.zip")
         self.log_file = os.path.join(self.output_base_dir, "debug_playwright.log")
         self.archivo_config_gui = os.path.join(self.output_base_dir, "config_gui.json")
+
+        self.session_videos = []
+        self.session_trace_file = None
+        self.session_screenshots_dir = None
+        self._preview_img_tk = None
+        self._preview_img_path = None
         
         self.config_width = tk.IntVar(value=1280)
         self.config_height = tk.IntVar(value=720)
@@ -80,6 +89,7 @@ class CapturaApp:
         self.config_headless = tk.BooleanVar(value=False)
         self.config_record_video = tk.BooleanVar(value=True)
         self.config_record_trace = tk.BooleanVar(value=True)
+        self.config_record_screenshots = tk.BooleanVar(value=False)
         self.config_timeout = tk.IntVar(value=30)
         self.config_user_agent = tk.StringVar(value="")
         self.config_output_dir = tk.StringVar(value=self.output_base_dir)
@@ -90,6 +100,7 @@ class CapturaApp:
         self.config_http_pass = tk.StringVar(value="")
         self.config_trace_en_codigo = tk.BooleanVar(value=False)
         self.config_video_en_codigo = tk.BooleanVar(value=False)
+        self.config_screenshots_en_codigo = tk.BooleanVar(value=False)
         self.codegen_process = None
         self.grabar_teclas_activo = False
         
@@ -197,6 +208,11 @@ class CapturaApp:
                     txt.configure(bg=self.color_bg, fg=self.color_fg, insertbackground=self.color_accent)
                 except Exception:
                     pass
+        if hasattr(self, "lbl_captura_preview"):
+            try:
+                self.lbl_captura_preview.configure(bg=self.color_bg, fg=self.color_fg_sec)
+            except Exception:
+                pass
                     
         self.guardar_configuracion_gui()
 
@@ -221,6 +237,8 @@ class CapturaApp:
                 self.config_record_video.set(bool(cfg["record_video"]))
             if "record_trace" in cfg:
                 self.config_record_trace.set(bool(cfg["record_trace"]))
+            if "record_screenshots" in cfg:
+                self.config_record_screenshots.set(bool(cfg["record_screenshots"]))
             if "timeout" in cfg:
                 self.config_timeout.set(int(cfg["timeout"]))
             if "output_dir" in cfg and os.path.exists(cfg["output_dir"]):
@@ -241,6 +259,8 @@ class CapturaApp:
                 self.config_trace_en_codigo.set(bool(cfg["trace_en_codigo"]))
             if "video_en_codigo" in cfg:
                 self.config_video_en_codigo.set(bool(cfg["video_en_codigo"]))
+            if "screenshots_en_codigo" in cfg:
+                self.config_screenshots_en_codigo.set(bool(cfg["screenshots_en_codigo"]))
         except Exception as ex:
             print(f"[WARN] Error al cargar config_gui.json: {ex}")
 
@@ -255,6 +275,7 @@ class CapturaApp:
                 "headless": self.config_headless.get(),
                 "record_video": self.config_record_video.get(),
                 "record_trace": self.config_record_trace.get(),
+                "record_screenshots": self.config_record_screenshots.get(),
                 "timeout": self.config_timeout.get(),
                 "output_dir": self.config_output_dir.get(),
                 "storage_state": self.config_storage_state.get(),
@@ -264,7 +285,8 @@ class CapturaApp:
                 "http_user": self.config_http_user.get(),
                 "http_pass": self.config_http_pass.get(),
                 "trace_en_codigo": self.config_trace_en_codigo.get(),
-                "video_en_codigo": self.config_video_en_codigo.get()
+                "video_en_codigo": self.config_video_en_codigo.get(),
+                "screenshots_en_codigo": self.config_screenshots_en_codigo.get()
             }
             os.makedirs(os.path.dirname(self.archivo_config_gui), exist_ok=True)
             with open(self.archivo_config_gui, "w", encoding="utf-8") as f:
@@ -537,7 +559,7 @@ class CapturaApp:
 
         bottom_frame = ttk.Frame(left_panel, style="TFrame")
         bottom_frame.grid(row=2, column=0, sticky="ew", pady=(10, 0))
-        bottom_frame.columnconfigure(2, weight=1)
+        bottom_frame.columnconfigure(3, weight=1)
         
         self.btn_generar = tb.Button(
             bottom_frame, 
@@ -545,7 +567,15 @@ class CapturaApp:
             bootstyle="primary", 
             command=self.generar_codigo_flujo
         )
-        self.btn_generar.grid(row=0, column=0, padx=(0, 10), sticky="w")
+        self.btn_generar.grid(row=0, column=0, padx=(0, 6), sticky="w")
+
+        self.btn_exportar_todo = tb.Button(
+            bottom_frame,
+            text="📦 Exportar Todo",
+            bootstyle="success",
+            command=self.abrir_dialogo_exportar_todo
+        )
+        self.btn_exportar_todo.grid(row=0, column=1, padx=(0, 10), sticky="w")
         
         self.var_parametrizar = tk.BooleanVar(value=True)
         self.chk_parametrizar = tb.Checkbutton(
@@ -554,14 +584,14 @@ class CapturaApp:
             variable=self.var_parametrizar,
             bootstyle="info-round-toggle"
         )
-        self.chk_parametrizar.grid(row=0, column=1, padx=5, sticky="w")
+        self.chk_parametrizar.grid(row=0, column=2, padx=5, sticky="w")
         
         self.lbl_status = ttk.Label(
             bottom_frame, 
             text="Listo. Ingrese la URL y pulse 'Iniciar Captura'.", 
             style="Status.TLabel"
         )
-        self.lbl_status.grid(row=0, column=2, padx=(10, 0), sticky="w")
+        self.lbl_status.grid(row=0, column=3, padx=(10, 0), sticky="w")
 
         right_panel = ttk.Frame(self.root, style="Panel.TFrame", padding=10)
         right_panel.grid(row=0, column=1, sticky="nsew", padx=(5, 0))
@@ -699,6 +729,53 @@ class CapturaApp:
         self.tabla_ancestros.bind("<Button-3>", self.mostrar_menu_ancestros)
 
         self.notebook.hide(self.frame_ancestros)
+
+        # Pestaña de Captura de Pantalla del paso seleccionado
+        self.frame_captura = ttk.Frame(self.notebook, style="Panel.TFrame", padding=6)
+        self.notebook.add(self.frame_captura, text="📸 Captura")
+        self.frame_captura.columnconfigure(0, weight=1)
+        self.frame_captura.rowconfigure(1, weight=1)
+
+        cap_toolbar = ttk.Frame(self.frame_captura, style="Panel.TFrame")
+        cap_toolbar.grid(row=0, column=0, sticky="ew", pady=(0, 6))
+        cap_toolbar.columnconfigure(0, weight=1)
+
+        self.lbl_captura_info = ttk.Label(
+            cap_toolbar,
+            text="Sin captura para este paso.",
+            style="Status.TLabel"
+        )
+        self.lbl_captura_info.grid(row=0, column=0, sticky="w", padx=(0, 6))
+
+        self.btn_abrir_captura = tb.Button(
+            cap_toolbar,
+            text="🖼️ Abrir Imagen",
+            command=self.abrir_captura_actual,
+            bootstyle="info-outline"
+        )
+        self.btn_abrir_captura.grid(row=0, column=1, padx=(0, 4))
+        self.btn_abrir_captura.state(["disabled"])
+
+        self.btn_carpeta_capturas = tb.Button(
+            cap_toolbar,
+            text="📂 Carpeta",
+            command=self.abrir_carpeta_capturas,
+            bootstyle="secondary-outline"
+        )
+        self.btn_carpeta_capturas.grid(row=0, column=2)
+
+        self.lbl_captura_preview = tk.Label(
+            self.frame_captura,
+            text="Activa 'Capturar pantalla en cada paso' en ⚙️ Configuración\npara guardar una imagen por cada acción realizada.",
+            bg=self.color_bg,
+            fg=self.color_fg_sec,
+            font=("Segoe UI", 9),
+            justify="center",
+            wraplength=380
+        )
+        self.lbl_captura_preview.grid(row=1, column=0, sticky="nsew")
+        self.lbl_captura_preview.bind("<Configure>", self._on_captura_preview_resize)
+        self.lbl_captura_preview.bind("<Double-1>", lambda e: self.abrir_captura_actual())
 
     def on_toggle_cdp(self):
         if self.config_usar_cdp.get():
@@ -944,6 +1021,9 @@ class CapturaApp:
 
         self.peticiones_capturadas.clear()
         self.elementos_involucrados.clear()
+        self.session_videos = []
+        self.session_trace_file = None
+        self.session_screenshots_dir = None
         for item in self.tabla.get_children():
             self.tabla.delete(item)
         if hasattr(self, "tabla_elementos"):
@@ -958,6 +1038,10 @@ class CapturaApp:
             return
 
         self.peticiones_capturadas.clear()
+        self.session_videos = []
+        self.session_trace_file = None
+        self.session_screenshots_dir = None
+        self.limpiar_detalles()
         for item in self.tabla.get_children():
             self.tabla.delete(item)
 
@@ -982,6 +1066,7 @@ class CapturaApp:
         if not base_dir:
             base_dir = self.output_base_dir
         self.video_dir = os.path.join(base_dir, "output_videos")
+        self.screenshots_dir = os.path.join(base_dir, "output_screenshots")
         self.trace_file = os.path.join(base_dir, "trace.zip")
         self.log_file = os.path.join(base_dir, "debug_playwright.log")
 
@@ -1009,6 +1094,8 @@ class CapturaApp:
             headless=self.config_headless.get(),
             record_video=self.config_record_video.get(),
             record_trace=self.config_record_trace.get(),
+            record_screenshots=self.config_record_screenshots.get(),
+            screenshots_dir=self.screenshots_dir,
             timeout=self.config_timeout.get(),
             user_agent=self.config_user_agent.get(),
             usar_cdp=self.config_usar_cdp.get(),
@@ -1261,6 +1348,8 @@ class CapturaApp:
                             self.peticiones_capturadas[idx]["outerHTML"] = dato["outerHTML"]
                             if "ancestros" in dato:
                                 self.peticiones_capturadas[idx]["ancestros"] = dato["ancestros"]
+                            if "step_uid" in dato and not self.peticiones_capturadas[idx].get("step_uid"):
+                                self.peticiones_capturadas[idx]["step_uid"] = dato["step_uid"]
 
                             item_id = str(idx)
                             if self.tabla.exists(item_id):
@@ -1303,6 +1392,22 @@ class CapturaApp:
                                 values=(val_check, idx, accion_legible, dato["descriptor_legible"], dato["valor"]),
                                 tags=("par" if idx % 2 == 0 else "impar",)
                             )
+                    elif tipo == "screenshot_paso":
+                        uid_target = dato.get("step_uid")
+                        ruta_shot = dato.get("screenshot_path")
+                        if uid_target and ruta_shot:
+                            for idx_p in range(len(self.peticiones_capturadas) - 1, -1, -1):
+                                if self.peticiones_capturadas[idx_p].get("step_uid") == uid_target:
+                                    self.peticiones_capturadas[idx_p]["screenshot_path"] = ruta_shot
+                                    sel_actual = self.tabla.selection()
+                                    if sel_actual and int(sel_actual[0]) == idx_p:
+                                        self.actualizar_vista_captura(self.peticiones_capturadas[idx_p])
+                                    break
+                    elif tipo == "sesion_artefactos":
+                        if isinstance(dato, dict):
+                            self.session_videos = list(dato.get("videos") or [])
+                            self.session_trace_file = dato.get("trace")
+                            self.session_screenshots_dir = dato.get("screenshots_dir")
                     elif tipo == "toggle_teclas_estado":
                         self.actualizar_ui_toggle_teclas(dato)
                     elif tipo == "finalizado":
@@ -1428,6 +1533,7 @@ class CapturaApp:
 
             self.poblar_arbol_json(pet.get("respuesta"))
             self.limpiar_ancestros()
+            self.actualizar_vista_captura(pet)
 
         else:
             atributos_info = []
@@ -1463,6 +1569,75 @@ class CapturaApp:
             html_raw = pet.get("outerHTML", "<No disponible (por ejemplo, en navegación)>")
             self.actualizar_caja_texto(self.txt_response, html_raw)
             self.actualizar_ancestros(pet)
+            self.actualizar_vista_captura(pet)
+
+    def actualizar_vista_captura(self, pet):
+        if not hasattr(self, "lbl_captura_preview"):
+            return
+        ruta = pet.get("screenshot_path") if isinstance(pet, dict) else None
+        if ruta and os.path.exists(ruta):
+            self._preview_img_path = ruta
+            self.lbl_captura_info.config(text=f"📸 {os.path.basename(ruta)}")
+            self.btn_abrir_captura.state(["!disabled"])
+            self._renderizar_preview_captura()
+        else:
+            self._preview_img_path = None
+            self._preview_img_tk = None
+            self.lbl_captura_info.config(text="Sin captura para este paso.")
+            self.btn_abrir_captura.state(["disabled"])
+            msg_sin = (
+                "Este paso no tiene captura asociada.\n\n"
+                "Activa 'Capturar pantalla en cada paso (screenshots)' en ⚙️ Configuración\n"
+                "antes de iniciar la captura para guardar evidencia visual de cada acción."
+            )
+            self.lbl_captura_preview.config(image="", text=msg_sin)
+
+    def _renderizar_preview_captura(self):
+        if not self._preview_img_path or not os.path.exists(self._preview_img_path):
+            return
+        try:
+            w = max(self.lbl_captura_preview.winfo_width() - 16, 320)
+            h = max(self.lbl_captura_preview.winfo_height() - 16, 220)
+            with Image.open(self._preview_img_path) as img:
+                img_copy = img.copy()
+            img_copy.thumbnail((w, h), Image.LANCZOS)
+            self._preview_img_tk = ImageTk.PhotoImage(img_copy)
+            self.lbl_captura_preview.config(image=self._preview_img_tk, text="")
+        except Exception as ex:
+            self._preview_img_tk = None
+            self.lbl_captura_preview.config(image="", text=f"No se pudo mostrar la vista previa:\n{ex}")
+
+    def _on_captura_preview_resize(self, event=None):
+        if self._preview_img_path and os.path.exists(self._preview_img_path):
+            self._renderizar_preview_captura()
+
+    def abrir_captura_actual(self):
+        if self._preview_img_path and os.path.exists(self._preview_img_path):
+            try:
+                os.startfile(self._preview_img_path)
+            except Exception as ex:
+                messagebox.showerror("Error", f"No se pudo abrir la imagen:\n{ex}", parent=self.root)
+
+    def abrir_carpeta_capturas(self):
+        carpeta = None
+        if self._preview_img_path and os.path.exists(self._preview_img_path):
+            carpeta = os.path.dirname(self._preview_img_path)
+        elif self.session_screenshots_dir and os.path.exists(self.session_screenshots_dir):
+            carpeta = self.session_screenshots_dir
+        elif os.path.exists(self.screenshots_dir):
+            carpeta = self.screenshots_dir
+
+        if carpeta and os.path.exists(carpeta):
+            try:
+                os.startfile(carpeta)
+            except Exception as ex:
+                messagebox.showerror("Error", f"No se pudo abrir la carpeta:\n{ex}", parent=self.root)
+        else:
+            messagebox.showinfo(
+                "Capturas",
+                "Aún no se han generado capturas de pantalla.\nActiva la opción en ⚙️ Configuración y realiza una grabación.",
+                parent=self.root
+            )
 
     def limpiar_ancestros(self):
         if hasattr(self, "tabla_ancestros"):
@@ -1538,6 +1713,8 @@ class CapturaApp:
         
         menu = tk.Menu(self.root, tearoff=0)
         menu.add_command(label="✏️ Editar Paso", command=self.abrir_editor_paso)
+        if pet.get("screenshot_path") and os.path.exists(pet.get("screenshot_path")):
+            menu.add_command(label="📸 Ver Captura del Paso", command=lambda p=pet["screenshot_path"]: os.startfile(p))
         if "tipo_accion" in pet:
             menu.add_command(label="📥 Cargar HTML DevTools a este Elemento...", command=lambda: self.abrir_dialogo_cargar_html_devtools(idx))
         menu.add_command(label="❌ Eliminar Paso", command=self.eliminar_paso)
@@ -2218,6 +2395,7 @@ class CapturaApp:
         self.actualizar_caja_texto(self.txt_payload, "")
         self.actualizar_caja_texto(self.txt_response, "")
         self.limpiar_ancestros()
+        self.actualizar_vista_captura(None)
 
     def actualizar_caja_texto(self, widget, contenido):
         widget.config(state=tk.NORMAL)
@@ -2407,11 +2585,12 @@ class CapturaApp:
     def abrir_opciones_exportacion_dom(self, acciones):
         export_win = tk.Toplevel(self.root)
         export_win.title("Exportar Elementos y Acciones DOM")
-        export_win.geometry("540x420")
+        export_win.geometry("560x485")
         export_win.resizable(False, False)
         export_win.configure(bg=self.color_bg)
         export_win.transient(self.root)
         export_win.grab_set()
+        aplicar_barra_titulo_oscura(export_win, oscuro=self.es_tema_oscuro())
 
         lbl_titulo = ttk.Label(
             export_win, 
@@ -2471,6 +2650,7 @@ class CapturaApp:
                         storage_state=self.config_storage_state.get().strip(),
                         incluir_trace=self.config_trace_en_codigo.get(),
                         incluir_video=self.config_video_en_codigo.get(),
+                        incluir_screenshots=self.config_screenshots_en_codigo.get(),
                         modo_resiliente=var_modo_resiliente.get(),
                         http_user=self.config_http_user.get().strip(),
                         http_password=self.config_http_pass.get().strip()
@@ -2523,6 +2703,18 @@ class CapturaApp:
         )
         btn_txt.pack(fill=tk.X, pady=4)
 
+        def ir_a_exportar_todo():
+            export_win.destroy()
+            self.abrir_dialogo_exportar_todo(modo_resiliente_inicial=var_modo_resiliente.get())
+
+        btn_todo = tb.Button(
+            frame_btns,
+            text="📦 Exportar Todo en una Carpeta (Código + JSON + TXT + Video + Capturas)",
+            bootstyle="success",
+            command=ir_a_exportar_todo
+        )
+        btn_todo.pack(fill=tk.X, pady=(8, 4))
+
         btn_guia = ttk.Button(
             frame_btns,
             text="💡 ¿Dudas? Comparar Generadores (Codegen vs App)",
@@ -2532,6 +2724,377 @@ class CapturaApp:
 
         btn_cancel = ttk.Button(export_win, text="Cancelar", command=export_win.destroy)
         btn_cancel.pack(pady=10)
+
+    def abrir_dialogo_exportar_todo(self, modo_resiliente_inicial=True):
+        items_seleccionados = []
+        for idx, pet in enumerate(self.peticiones_capturadas):
+            if pet.get("seleccionado", True):
+                copia = pet.copy()
+                copia["original_index"] = idx
+                items_seleccionados.append(copia)
+
+        if not items_seleccionados:
+            messagebox.showwarning(
+                "Atención",
+                "Debe seleccionar (marcar con ☑) al menos un paso o petición en la tabla antes de exportar.",
+                parent=self.root
+            )
+            return
+
+        modo = self.combo_modo.get()
+        es_api = "APIs" in modo
+
+        if not es_api:
+            self.sincronizar_elementos_involucrados()
+
+        # Determinar videos disponibles (priorizar los grabados en la sesión actual)
+        videos_disponibles = [v for v in self.session_videos if v and os.path.exists(v) and os.path.getsize(v) > 0]
+        video_es_fallback = False
+        if not videos_disponibles and self.video_dir and os.path.exists(self.video_dir):
+            cands_video = [v for v in glob.glob(os.path.join(self.video_dir, "*.webm")) if os.path.getsize(v) > 0]
+            if cands_video:
+                videos_disponibles = [max(cands_video, key=os.path.getmtime)]
+                video_es_fallback = True
+
+        # Determinar traza disponible
+        trace_disponible = None
+        trace_es_fallback = False
+        if self.session_trace_file and os.path.exists(self.session_trace_file):
+            trace_disponible = self.session_trace_file
+        elif self.trace_file and os.path.exists(self.trace_file):
+            trace_disponible = self.trace_file
+            trace_es_fallback = True
+
+        # Contar capturas válidas entre los ítems seleccionados
+        cant_capturas = sum(
+            1 for item in items_seleccionados
+            if item.get("screenshot_path") and os.path.exists(item.get("screenshot_path"))
+        )
+
+        # Carpeta base inicial
+        base_dir = self.config_output_dir.get().strip()
+        if not base_dir or not os.path.exists(base_dir):
+            base_dir = self.output_base_dir
+
+        ts_actual = datetime.now().strftime("%Y%m%d_%H%M%S")
+        prefijo_carpeta = "exportacion_api" if es_api else "exportacion_dom"
+        nombre_carpeta_defecto = f"{prefijo_carpeta}_{ts_actual}"
+
+        win = tk.Toplevel(self.root)
+        win.title("📦 Exportar Todo en una Carpeta")
+        win.geometry("620x610")
+        win.minsize(560, 500)
+        win.resizable(True, True)
+        win.configure(bg=self.color_bg)
+        win.transient(self.root)
+        win.grab_set()
+
+        win.update_idletasks()
+        w, h = 620, 610
+        x = max(10, self.root.winfo_x() + (self.root.winfo_width() - w) // 2)
+        y = max(10, self.root.winfo_y() + (self.root.winfo_height() - h) // 2)
+        win.geometry(f"{w}x{h}+{x}+{y}")
+        aplicar_barra_titulo_oscura(win, oscuro=self.es_tema_oscuro())
+
+        lbl_tit = ttk.Label(
+            win,
+            text="📦 EXPORTAR PAQUETE COMPLETO DE SESIÓN",
+            style="Header.TLabel",
+            padding=(15, 12, 15, 4)
+        )
+        lbl_tit.pack(side="top", anchor="w", fill="x")
+
+        lbl_sub = ttk.Label(
+            win,
+            text=f"Modo: {modo}  |  Ítems seleccionados: {len(items_seleccionados)}",
+            style="Status.TLabel",
+            padding=(15, 0, 15, 8)
+        )
+        lbl_sub.pack(side="top", anchor="w", fill="x")
+
+        bottom_bar = ttk.Frame(win, style="TFrame")
+        bottom_bar.pack(side="bottom", fill="x", padx=15, pady=12)
+
+        scroll_container = ttk.Frame(win, style="TFrame")
+        scroll_container.pack(side="top", fill="both", expand=True, padx=12, pady=(0, 5))
+
+        exp_canvas = tk.Canvas(scroll_container, bg=self.color_bg, highlightthickness=0)
+        exp_scrollbar = tb.Scrollbar(scroll_container, orient="vertical", command=exp_canvas.yview, bootstyle="round")
+        body = ttk.Frame(exp_canvas, style="TFrame", padding=(3, 0, 3, 5))
+
+        body.bind("<Configure>", lambda e: exp_canvas.configure(scrollregion=exp_canvas.bbox("all")))
+        exp_canvas_win = exp_canvas.create_window((0, 0), window=body, anchor="nw")
+        exp_canvas.bind("<Configure>", lambda e: exp_canvas.itemconfig(exp_canvas_win, width=e.width))
+        exp_canvas.configure(yscrollcommand=exp_scrollbar.set)
+
+        def _on_exp_mousewheel(event):
+            if exp_canvas.winfo_exists():
+                exp_canvas.yview_scroll(int(-1 * (event.delta / 120)), "units")
+
+        exp_canvas.bind("<Enter>", lambda e: exp_canvas.bind_all("<MouseWheel>", _on_exp_mousewheel))
+        exp_canvas.bind("<Leave>", lambda e: exp_canvas.unbind_all("<MouseWheel>"))
+        win.bind("<Destroy>", lambda e: exp_canvas.unbind_all("<MouseWheel>"))
+
+        exp_canvas.pack(side="left", fill="both", expand=True)
+        exp_scrollbar.pack(side="right", fill="y")
+
+        # 1. Destino
+        f_dest = ttk.LabelFrame(body, text="📁 Ubicación y Nombre de la Carpeta", padding=10)
+        f_dest.pack(fill="x", pady=(0, 8))
+        f_dest.columnconfigure(0, weight=1)
+
+        var_dir_base = tk.StringVar(value=base_dir)
+        var_nombre_carpeta = tk.StringVar(value=nombre_carpeta_defecto)
+
+        ttk.Label(f_dest, text="Carpeta padre destino:").grid(row=0, column=0, columnspan=2, sticky="w", pady=(0, 2))
+        entry_base = ttk.Entry(f_dest, textvariable=var_dir_base, font=("Segoe UI", 9))
+        entry_base.grid(row=1, column=0, sticky="ew", padx=(0, 6), pady=(0, 6))
+
+        def examinar_dir_base():
+            inicial = var_dir_base.get().strip()
+            if not inicial or not os.path.exists(inicial):
+                inicial = self.output_base_dir
+            elegida = filedialog.askdirectory(initialdir=inicial, parent=win, title="Seleccionar Carpeta Destino")
+            if elegida:
+                var_dir_base.set(os.path.normpath(elegida))
+
+        tb.Button(f_dest, text="📂 Examinar...", command=examinar_dir_base, bootstyle="secondary-outline").grid(row=1, column=1, pady=(0, 6))
+
+        ttk.Label(f_dest, text="Nombre de la nueva carpeta:").grid(row=2, column=0, columnspan=2, sticky="w", pady=(2, 2))
+        entry_nom = ttk.Entry(f_dest, textvariable=var_nombre_carpeta, font=("Segoe UI", 9))
+        entry_nom.grid(row=3, column=0, columnspan=2, sticky="ew")
+
+        # 2. Contenido a incluir
+        f_cont = ttk.LabelFrame(body, text="📋 Archivos y Evidencia a Incluir", padding=10)
+        f_cont.pack(fill="both", expand=True, pady=(0, 6))
+
+        var_inc_codigo = tk.BooleanVar(value=True)
+        var_inc_resiliente = tk.BooleanVar(value=bool(modo_resiliente_inicial))
+        var_inc_json = tk.BooleanVar(value=True)
+        var_inc_elem_json = tk.BooleanVar(value=(not es_api) and bool(self.elementos_involucrados))
+        var_inc_txt = tk.BooleanVar(value=True)
+        var_inc_capturas = tk.BooleanVar(value=cant_capturas > 0)
+        var_inc_video = tk.BooleanVar(value=bool(videos_disponibles) and (not video_es_fallback))
+        var_inc_trace = tk.BooleanVar(value=bool(trace_disponible) and (not trace_es_fallback))
+
+        texto_py = "🐍 Script Python de flujo unificado (flujo_unificado.py)" if es_api else "🐍 Script Python de automatización Playwright (automatizacion_dom.py)"
+        tb.Checkbutton(f_cont, text=texto_py, variable=var_inc_codigo, bootstyle="round-toggle").pack(anchor="w", pady=4)
+
+        if not es_api:
+            chk_res = tb.Checkbutton(
+                f_cont,
+                text="    🛡️ Usar Modo Script Resiliente (cierre de popups y selectores de respaldo)",
+                variable=var_inc_resiliente,
+                bootstyle="info-round-toggle"
+            )
+            chk_res.pack(anchor="w", pady=(0, 6))
+
+        texto_json = "📄 Peticiones y respuestas HTTP (peticiones_api.json)" if es_api else "📄 Acciones y selectores capturados (selectores_capturados.json)"
+        tb.Checkbutton(f_cont, text=texto_json, variable=var_inc_json, bootstyle="round-toggle").pack(anchor="w", pady=4)
+
+        if not es_api:
+            cant_elem = len(self.elementos_involucrados)
+            chk_elem = tb.Checkbutton(
+                f_cont,
+                text=f"🧩 Catálogo de elementos involucrados (elementos_involucrados.json) — {cant_elem} detectado(s)",
+                variable=var_inc_elem_json,
+                bootstyle="round-toggle"
+            )
+            chk_elem.pack(anchor="w", pady=4)
+            if cant_elem == 0:
+                chk_elem.state(["disabled"])
+
+        texto_txt = "📝 Reporte legible en texto (reporte_apis.txt)" if es_api else "📝 Reporte legible de selectores (reporte_selectores.txt)"
+        tb.Checkbutton(f_cont, text=texto_txt, variable=var_inc_txt, bootstyle="round-toggle").pack(anchor="w", pady=4)
+
+        # Capturas
+        if cant_capturas > 0:
+            txt_cap = f"📸 Capturas de pantalla de cada paso (capturas/) — ✅ {cant_capturas} disponible(s)"
+        else:
+            txt_cap = "📸 Capturas de pantalla de cada paso (capturas/) — ⚪ Sin capturas grabadas"
+        chk_cap = tb.Checkbutton(f_cont, text=txt_cap, variable=var_inc_capturas, bootstyle="round-toggle")
+        chk_cap.pack(anchor="w", pady=4)
+        if cant_capturas == 0:
+            chk_cap.state(["disabled"])
+
+        # Video
+        if videos_disponibles and not video_es_fallback:
+            txt_vid = f"🎬 Video de la sesión (video/) — ✅ {len(videos_disponibles)} grabado(s) en esta sesión"
+        elif videos_disponibles and video_es_fallback:
+            txt_vid = f"🎬 Último video en output_videos/ ({os.path.basename(videos_disponibles[0])}) — ⚠️ de sesión previa"
+        else:
+            txt_vid = "🎬 Video de la sesión (video/) — ⚪ Sin video disponible"
+        chk_vid = tb.Checkbutton(f_cont, text=txt_vid, variable=var_inc_video, bootstyle="round-toggle")
+        chk_vid.pack(anchor="w", pady=4)
+        if not videos_disponibles:
+            chk_vid.state(["disabled"])
+
+        # Trace
+        if trace_disponible and not trace_es_fallback:
+            txt_tr = "🔍 Traza de Playwright (trace.zip) — ✅ Grabada en esta sesión"
+        elif trace_disponible and trace_es_fallback:
+            txt_tr = "🔍 Traza de Playwright (trace.zip) — ⚠️ Existente en carpeta de salida"
+        else:
+            txt_tr = "🔍 Traza de Playwright (trace.zip) — ⚪ No disponible"
+        chk_tr = tb.Checkbutton(f_cont, text=txt_tr, variable=var_inc_trace, bootstyle="round-toggle")
+        chk_tr.pack(anchor="w", pady=4)
+        if not trace_disponible:
+            chk_tr.state(["disabled"])
+
+        lbl_tip = ttk.Label(
+            f_cont,
+            text="💡 También se incluirá 'resumen_exportacion.txt' con el índice de archivos e instrucciones de uso.",
+            style="Status.TLabel",
+            font=("Segoe UI", 8, "italic"),
+            wraplength=540
+        )
+        lbl_tip.pack(anchor="w", pady=(10, 0))
+
+        def ejecutar_exportacion_todo():
+            dir_padre = var_dir_base.get().strip()
+            nom_carpeta = var_nombre_carpeta.get().strip()
+            if not dir_padre:
+                messagebox.showwarning("Carpeta requerida", "Seleccione una carpeta padre destino.", parent=win)
+                return
+            if not nom_carpeta:
+                messagebox.showwarning("Nombre requerido", "Ingrese un nombre para la carpeta a exportar.", parent=win)
+                return
+
+            if not any([
+                var_inc_codigo.get(),
+                var_inc_json.get(),
+                var_inc_elem_json.get(),
+                var_inc_txt.get(),
+                var_inc_capturas.get(),
+                var_inc_video.get(),
+                var_inc_trace.get(),
+            ]):
+                messagebox.showwarning("Sin selección", "Seleccione al menos un elemento para exportar.", parent=win)
+                return
+
+            carpeta_final = os.path.join(dir_padre, nom_carpeta)
+            if os.path.exists(carpeta_final) and os.listdir(carpeta_final):
+                if not messagebox.askyesno(
+                    "Carpeta existente",
+                    f"La carpeta ya existe y contiene archivos:\n{carpeta_final}\n\n¿Desea exportar dentro de ella y sobrescribir archivos con el mismo nombre?",
+                    parent=win
+                ):
+                    return
+
+            opciones_export = {
+                "incluir_codigo": var_inc_codigo.get(),
+                "incluir_json": var_inc_json.get(),
+                "incluir_elementos_json": var_inc_elem_json.get(),
+                "incluir_txt": var_inc_txt.get(),
+                "incluir_capturas": var_inc_capturas.get(),
+                "incluir_video": var_inc_video.get(),
+                "incluir_trace": var_inc_trace.get(),
+                "parametrizar": self.var_parametrizar.get(),
+                "modo_resiliente": var_inc_resiliente.get(),
+                "storage_state": self.config_storage_state.get().strip(),
+                "incluir_trace_en_codigo": self.config_trace_en_codigo.get(),
+                "incluir_video_en_codigo": self.config_video_en_codigo.get(),
+                "incluir_screenshots_en_codigo": self.config_screenshots_en_codigo.get(),
+                "http_user": self.config_http_user.get().strip(),
+                "http_password": self.config_http_pass.get().strip(),
+                "url_objetivo": self.entry_url.get().strip(),
+            }
+
+            try:
+                resultado = exportar_paquete_completo(
+                    carpeta_destino=carpeta_final,
+                    modo=modo,
+                    items_seleccionados=items_seleccionados,
+                    elementos_involucrados=self.elementos_involucrados if not es_api else None,
+                    opciones=opciones_export,
+                    rutas_videos=videos_disponibles,
+                    ruta_trace=trace_disponible,
+                )
+                win.destroy()
+                self.lbl_status.config(text=f"Exportación completa guardada en: {resultado['carpeta']}")
+                self.mostrar_resultado_exportacion_todo(resultado)
+            except Exception as ex:
+                messagebox.showerror("Error al Exportar", f"No se pudo completar la exportación:\n{ex}", parent=win)
+
+        btn_cancelar = tb.Button(bottom_bar, text="Cancelar", bootstyle="secondary", command=win.destroy)
+        btn_cancelar.pack(side="right", padx=(6, 0))
+
+        btn_exp = tb.Button(
+            bottom_bar,
+            text="📦 Exportar Todo Ahora",
+            bootstyle="success",
+            command=ejecutar_exportacion_todo,
+            padding=(14, 7)
+        )
+        btn_exp.pack(side="right")
+
+    def mostrar_resultado_exportacion_todo(self, resultado):
+        popup = tk.Toplevel(self.root)
+        popup.title("✅ Exportación Completa Exitosa")
+        popup.geometry("620x440")
+        popup.minsize(500, 360)
+        popup.configure(bg=self.color_bg)
+        popup.transient(self.root)
+        popup.grab_set()
+        aplicar_barra_titulo_oscura(popup, oscuro=self.es_tema_oscuro())
+
+        lbl = ttk.Label(
+            popup,
+            text="✅ PAQUETE EXPORTADO CON ÉXITO",
+            style="Header.TLabel",
+            padding=(15, 12, 15, 4)
+        )
+        lbl.pack(anchor="w")
+
+        lbl_ruta = ttk.Label(
+            popup,
+            text=f"Carpeta: {resultado['carpeta']}",
+            style="Status.TLabel",
+            padding=(15, 0, 15, 8),
+            wraplength=580
+        )
+        lbl_ruta.pack(anchor="w")
+
+        txt = scrolledtext.ScrolledText(
+            popup,
+            bg=self.color_panel,
+            fg=self.color_fg,
+            font=("Consolas", 9),
+            relief="flat"
+        )
+        txt.pack(fill="both", expand=True, padx=15, pady=(0, 10))
+
+        lineas = [
+            f"Total de archivos generados : {len(resultado.get('archivos_generados', []))}",
+            f"Capturas incluidas          : {resultado.get('total_capturas', 0)}",
+            f"Videos incluidos            : {resultado.get('total_videos', 0)}",
+            f"Traza incluida              : {'Sí' if resultado.get('incluyo_trace') else 'No'}",
+            "",
+            "Archivos creados:",
+        ]
+        for arch in resultado.get("archivos_generados", []):
+            lineas.append(f"  • {arch}")
+
+        if resultado.get("advertencias"):
+            lineas.append("")
+            lineas.append("Advertencias:")
+            for adv in resultado["advertencias"]:
+                lineas.append(f"  ⚠️ {adv}")
+
+        txt.insert(tk.END, "\n".join(lineas))
+        txt.config(state=tk.DISABLED)
+
+        bottom = ttk.Frame(popup, style="TFrame")
+        bottom.pack(fill="x", padx=15, pady=(0, 12))
+
+        def abrir_carpeta_exportada():
+            try:
+                os.startfile(resultado["carpeta"])
+            except Exception as ex:
+                messagebox.showerror("Error", f"No se pudo abrir la carpeta:\n{ex}", parent=popup)
+
+        tb.Button(bottom, text="📂 Abrir Carpeta", bootstyle="info", command=abrir_carpeta_exportada).pack(side="left")
+        tb.Button(bottom, text="Aceptar", bootstyle="primary", command=popup.destroy).pack(side="right")
 
     def mostrar_popup_codigo(self, archivo, codigo):
         popup = tk.Toplevel(self.root)
@@ -2709,11 +3272,15 @@ class CapturaApp:
             try:
                 storage = self.config_storage_state.get().strip()
                 pasos_actuales = [dict(p) for p in self.peticiones_capturadas]
+                base_dir = self.config_output_dir.get().strip() or self.output_base_dir
+                shots_dir = os.path.join(base_dir, "output_screenshots")
                 pasos_enriquecidos = enriquecer_pasos_dom(
                     pasos_actuales,
                     callback_progreso=actualizar_progreso,
                     headless=False,
-                    storage_state=storage
+                    storage_state=storage,
+                    record_screenshots=self.config_record_screenshots.get(),
+                    screenshots_dir=shots_dir
                 )
 
                 def finalizado_ok():
@@ -3104,16 +3671,22 @@ class CapturaApp:
         chk_trace = tb.Checkbutton(out_frame, text="Generar traza de captura Playwright", variable=self.config_record_trace, bootstyle="round-toggle")
         chk_trace.grid(row=0, column=1, sticky="w", pady=4, padx=(10, 0))
 
+        chk_screenshots = tb.Checkbutton(out_frame, text="Capturar pantalla en cada paso (screenshots)", variable=self.config_record_screenshots, bootstyle="round-toggle")
+        chk_screenshots.grid(row=1, column=0, columnspan=2, sticky="w", pady=4)
+
         chk_trace_gen = tb.Checkbutton(out_frame, text="Iniciar traza en código generado (Trace Viewer)", variable=self.config_trace_en_codigo, bootstyle="round-toggle")
-        chk_trace_gen.grid(row=1, column=0, columnspan=2, sticky="w", pady=4)
+        chk_trace_gen.grid(row=2, column=0, columnspan=2, sticky="w", pady=4)
 
         chk_video_gen = tb.Checkbutton(out_frame, text="Grabar video en código generado (videos_automatizacion/)", variable=self.config_video_en_codigo, bootstyle="round-toggle")
-        chk_video_gen.grid(row=2, column=0, columnspan=2, sticky="w", pady=4)
+        chk_video_gen.grid(row=3, column=0, columnspan=2, sticky="w", pady=4)
+
+        chk_screenshots_gen = tb.Checkbutton(out_frame, text="Capturar pantalla por paso en código generado (capturas_automatizacion/)", variable=self.config_screenshots_en_codigo, bootstyle="round-toggle")
+        chk_screenshots_gen.grid(row=4, column=0, columnspan=2, sticky="w", pady=4)
 
         lbl_timeout = ttk.Label(out_frame, text="Timeout global (seg):")
-        lbl_timeout.grid(row=3, column=0, sticky="w", pady=6, padx=(0, 5))
+        lbl_timeout.grid(row=5, column=0, sticky="w", pady=6, padx=(0, 5))
         entry_timeout = ttk.Entry(out_frame, textvariable=self.config_timeout, width=8, font=("Segoe UI", 9))
-        entry_timeout.grid(row=3, column=1, sticky="w", pady=6)
+        entry_timeout.grid(row=5, column=1, sticky="w", pady=6)
 
         dir_frame = ttk.LabelFrame(main_frame, text="Carpeta de Almacenamiento", padding=10)
         dir_frame.pack(fill="x", pady=5)

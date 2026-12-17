@@ -12,6 +12,8 @@ dist/
 
 # Playwright generated files & logs
 output_videos/
+output_screenshots/
+capturas_automatizacion/
 trace.zip
 trace_claro.zip
 captura_inicio.png

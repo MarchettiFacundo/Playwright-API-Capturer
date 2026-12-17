@@ -1,0 +1,57 @@
+========================================================================
+        RESUMEN DE EXPORTACIÓN - PLAYWRIGHT API CAPTURER
+========================================================================
+Fecha y hora      : 2026-12-17 08:55:00
+Modo de captura   : Grabador DOM (Acciones)
+URL objetivo      : https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES
+Elementos/Pasos   : 31
+Capturas incluidas: 31
+Videos incluidos  : 2
+Traza incluida    : Sí (trace.zip)
+
+ARCHIVOS GENERADOS EN ESTA CARPETA:
+  - capturas/paso_01_navigation_navegacion_inicial.png
+  - capturas/paso_02_click_campo_text_sap-user.png
+  - capturas/paso_03_fill_campo_text_sap-user.png
+  - capturas/paso_04_click_campo_password_sap-password.png
+  - capturas/paso_05_fill_campo_password_sap-password.png
+  - capturas/paso_06_click_boton_acceder_al_sistema_acced.png
+  - capturas/paso_07_click_iframe_name_itsframe_i_campo_t.png
+  - capturas/paso_08_fill_iframe_name_itsframe_i_campo_t.png
+  - capturas/paso_09_key_iframe_name_itsframe_i_presion.png
+  - capturas/paso_10_click_iframe_name_itsframe_i_boton_d.png
+  - capturas/paso_11_click_iframe_name_itsframe_i_boton.png
+  - capturas/paso_12_click_iframe_name_itsframe_i_campo_t.png
+  - capturas/paso_13_fill_iframe_name_itsframe_i_campo_t.png
+  - capturas/paso_14_click_iframe_name_itsframe_i_boton.png
+  - capturas/paso_15_click_iframe_name_itsframe_i_boton.png
+  - capturas/paso_16_click_iframe_name_itsframe_i_campo_t.png
+  - capturas/paso_17_fill_iframe_name_itsframe_i_campo_t.png
+  - capturas/paso_18_click_iframe_name_itsframe_i_texto_c.png
+  - capturas/paso_19_fill_iframe_name_itsframe_i_campo_t.png
+  - capturas/paso_20_click_iframe_name_itsframe_i_texto_c.png
+  - capturas/paso_21_fill_iframe_name_itsframe_i_campo_t.png
+  - capturas/paso_22_click_iframe_name_itsframe_i_texto_c.png
+  - capturas/paso_23_fill_iframe_name_itsframe_i_campo_t.png
+  - capturas/paso_24_click_iframe_name_itsframe_i_boton.png
+  - capturas/paso_25_click_iframe_name_itsframe_i_campo_t.png
+  - capturas/paso_26_fill_iframe_name_itsframe_i_campo_t.png
+  - capturas/paso_27_click_iframe_name_itsframe_i_boton_e.png
+  - capturas/paso_28_click_iframe_name_itsframe_i_element.png
+  - capturas/paso_29_key_iframe_name_itsframe_i_presion.png
+  - capturas/paso_30_click_iframe_name_itsframe_i_boton.png
+  - capturas/paso_31_download_iframe_name_itsframe_i_boton_o.png
+  - automatizacion_dom.py
+  - selectores_capturados.json
+  - elementos_involucrados.json
+  - reporte_selectores.txt
+  - video/grabacion_sesion_1.webm
+  - video/grabacion_sesion_2.webm
+  - trace.zip
+  - resumen_exportacion.txt
+
+CÓMO USAR LOS ARCHIVOS:
+  • Ejecutar script RPA: python automatizacion_dom.py
+  • Abrir traza visual : playwright show-trace trace.zip
+  • Revisar evidencia  : Abrir carpeta capturas/
+  • Ver grabación      : Abrir carpeta video/

@@ -1,6 +1,18 @@
 import os
 import sys
 import socket
+import re
+import unicodedata
+
+def sanitizar_nombre_archivo(texto, max_len=40, fallback="paso"):
+    """Convierte un texto arbitrario en un segmento de nombre de archivo seguro para Windows/POSIX."""
+    if not texto:
+        return fallback
+    norm = unicodedata.normalize("NFKD", str(texto)).encode("ascii", "ignore").decode("ascii")
+    limpio = re.sub(r'[^a-zA-Z0-9_-]+', '_', norm).strip('_').lower()
+    if not limpio:
+        return fallback
+    return limpio[:max_len].rstrip('_') or fallback
 
 def is_dir_writable(path):
     """Verifica si un directorio tiene permisos de escritura."""

@@ -1,0 +1,615 @@
+[DEBUG_FRAME] source.frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: True
+Callback registrar_accion: click Campo text "sap-user"
+[DEBUG_FRAME] source.frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: True
+Callback registrar_accion: fill Campo text "sap-user"
+[DEBUG_FRAME] source.frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: True
+Callback registrar_accion: click Campo password "sap-password"
+[DEBUG_FRAME] source.frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: True
+Callback registrar_accion: fill Campo password "sap-password"
+[DEBUG_FRAME] source.frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: True
+Callback registrar_accion: click Botón "Acceder al sistema Acceder ..."
+[DEBUG_FRAME] source.frame: name='itsframe1_20261113115307.4098370', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMTBfRVBVXzM1JTNhWTRGSVNVRk5jQnB1MDlBNGRUS0FQMDRRd2Q'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261113115307.4098370', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: click [iframe[name*='itsframe' i]] Campo text "ToolbarOkCode"
+[DEBUG_FRAME] source.frame: name='itsframe1_20261113115307.4098370', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMTBfRVBVXzM1JTNhWTRGSVNVRk5jQnB1MDlBNGRUS0FQMDRRd2Q'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261113115307.4098370', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: fill [iframe[name*='itsframe' i]] Campo text "ToolbarOkCode"
+[DEBUG_FRAME] source.frame: name='itsframe1_20261113115307.4098370', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMTBfRVBVXzM1JTNhWTRGSVNVRk5jQnB1MDlBNGRUS0FQMDRRd2Q'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261113115307.4098370', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: key [iframe[name*='itsframe' i]] Presionar tecla "Enter" en Campo text "ToolbarOkCode"
+[DEBUG_FRAME] source.frame: name='itsframe1_20261113115307.4098370', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMTBfRVBVXzM1JTNhWTRGSVNVRk5jQnB1MDlBNGRUS0FQMDRRd2Q'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261113115307.4098370', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: click [iframe[name*='itsframe' i]] Botón "Delimitaciones opcionales"
+[DEBUG_FRAME] source.frame: name='itsframe1_20261113115307.4098370', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMTBfRVBVXzM1JTNhWTRGSVNVRk5jQnB1MDlBNGRUS0FQMDRRd2Q'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261113115307.4098370', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: click [iframe[name*='itsframe' i]] Botón
+[DEBUG_FRAME] source.frame: name='itsframe1_20261113115307.4098370', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMTBfRVBVXzM1JTNhWTRGSVNVRk5jQnB1MDlBNGRUS0FQMDRRd2Q'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] source.frame: name='itsframe1_20261113115307.4098370', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMTBfRVBVXzM1JTNhWTRGSVNVRk5jQnB1MDlBNGRUS0FQMDRRd2Q'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261113115307.4098370', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: fill [iframe[name*='itsframe' i]] Campo text "tbl92[1,2]_c"
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261113115307.4098370', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: fill [iframe[name*='itsframe' i]] Campo text "tbl92[1,2]_c"
+[DEBUG_FRAME] source.frame: name='itsframe1_20261113115307.4098370', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMTBfRVBVXzM1JTNhWTRGSVNVRk5jQnB1MDlBNGRUS0FQMDRRd2Q'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261113115307.4098370', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: click [iframe[name*='itsframe' i]] Botón
+[DEBUG_FRAME] source.frame: name='itsframe1_20261113115307.4098370', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMTBfRVBVXzM1JTNhWTRGSVNVRk5jQnB1MDlBNGRUS0FQMDRRd2Q'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261113115307.4098370', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: click [iframe[name*='itsframe' i]] Botón
+[DEBUG_FRAME] source.frame: name='itsframe1_20261113115307.4098370', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMTBfRVBVXzM1JTNhWTRGSVNVRk5jQnB1MDlBNGRUS0FQMDRRd2Q'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261113115307.4098370', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: click [iframe[name*='itsframe' i]] Campo text "tbl252[1,2]_c"
+[DEBUG_FRAME] source.frame: name='itsframe1_20261113115307.4098370', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMTBfRVBVXzM1JTNhWTRGSVNVRk5jQnB1MDlBNGRUS0FQMDRRd2Q'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261113115307.4098370', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: fill [iframe[name*='itsframe' i]] Campo text "tbl252[1,2]_c"
+[DEBUG_FRAME] source.frame: name='itsframe1_20261113115307.4098370', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMTBfRVBVXzM1JTNhWTRGSVNVRk5jQnB1MDlBNGRUS0FQMDRRd2Q'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261113115307.4098370', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: click [iframe[name*='itsframe' i]] Texto/Contenedor
+[DEBUG_FRAME] source.frame: name='itsframe1_20261113115307.4098370', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMTBfRVBVXzM1JTNhWTRGSVNVRk5jQnB1MDlBNGRUS0FQMDRRd2Q'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261113115307.4098370', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: fill [iframe[name*='itsframe' i]] Campo text "tbl252[2,2]_c"
+[DEBUG_FRAME] source.frame: name='itsframe1_20261113115307.4098370', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMTBfRVBVXzM1JTNhWTRGSVNVRk5jQnB1MDlBNGRUS0FQMDRRd2Q'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261113115307.4098370', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: click [iframe[name*='itsframe' i]] Texto/Contenedor
+[DEBUG_FRAME] source.frame: name='itsframe1_20261113115307.4098370', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMTBfRVBVXzM1JTNhWTRGSVNVRk5jQnB1MDlBNGRUS0FQMDRRd2Q'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261113115307.4098370', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: fill [iframe[name*='itsframe' i]] Campo text "tbl252[3,2]_c"
+[DEBUG_FRAME] source.frame: name='itsframe1_20261113115307.4098370', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMTBfRVBVXzM1JTNhWTRGSVNVRk5jQnB1MDlBNGRUS0FQMDRRd2Q'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261113115307.4098370', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: click [iframe[name*='itsframe' i]] Texto/Contenedor
+[DEBUG_FRAME] source.frame: name='itsframe1_20261113115307.4098370', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMTBfRVBVXzM1JTNhWTRGSVNVRk5jQnB1MDlBNGRUS0FQMDRRd2Q'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261113115307.4098370', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: fill [iframe[name*='itsframe' i]] Campo text "tbl252[4,2]_c"
+[DEBUG_FRAME] source.frame: name='itsframe1_20261113115307.4098370', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMTBfRVBVXzM1JTNhWTRGSVNVRk5jQnB1MDlBNGRUS0FQMDRRd2Q'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261113115307.4098370', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: click [iframe[name*='itsframe' i]] Botón
+[DEBUG_FRAME] source.frame: name='itsframe1_20261113115307.4098370', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMTBfRVBVXzM1JTNhWTRGSVNVRk5jQnB1MDlBNGRUS0FQMDRRd2Q'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261113115307.4098370', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: click [iframe[name*='itsframe' i]] Campo text "M0:46:::12:34"
+[DEBUG_FRAME] source.frame: name='itsframe1_20261113115307.4098370', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMTBfRVBVXzM1JTNhWTRGSVNVRk5jQnB1MDlBNGRUS0FQMDRRd2Q'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261113115307.4098370', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: fill [iframe[name*='itsframe' i]] Campo text "M0:46:::12:34"
+[DEBUG_FRAME] source.frame: name='itsframe1_20261113115307.4098370', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMTBfRVBVXzM1JTNhWTRGSVNVRk5jQnB1MDlBNGRUS0FQMDRRd2Q'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261113115307.4098370', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: fill [iframe[name*='itsframe' i]] Campo text "M0:46:::12:34"
+[DEBUG_FRAME] source.frame: name='itsframe1_20261113115307.4098370', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMTBfRVBVXzM1JTNhWTRGSVNVRk5jQnB1MDlBNGRUS0FQMDRRd2Q'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261113115307.4098370', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: fill [iframe[name*='itsframe' i]] Campo text "M0:46:::12:34"
+[DEBUG_FRAME] source.frame: name='itsframe1_20261113115307.4098370', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMTBfRVBVXzM1JTNhWTRGSVNVRk5jQnB1MDlBNGRUS0FQMDRRd2Q'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261113115307.4098370', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: fill [iframe[name*='itsframe' i]] Campo text "M0:46:::12:34"
+[DEBUG_FRAME] source.frame: name='itsframe1_20261113115307.4098370', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMTBfRVBVXzM1JTNhWTRGSVNVRk5jQnB1MDlBNGRUS0FQMDRRd2Q'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261113115307.4098370', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: click [iframe[name*='itsframe' i]] Botón "Ejecutar"
+[DEBUG_FRAME] source.frame: name='itsframe1_20261113115307.4098370', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMTBfRVBVXzM1JTNhWTRGSVNVRk5jQnB1MDlBNGRUS0FQMDRRd2Q'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261113115307.4098370', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: click [iframe[name*='itsframe' i]] Elemento <table> "Cta.mayor               *  ..."
+[DEBUG_FRAME] source.frame: name='itsframe1_20261113115307.4098370', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMTBfRVBVXzM1JTNhWTRGSVNVRk5jQnB1MDlBNGRUS0FQMDRRd2Q'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261113115307.4098370', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: key [iframe[name*='itsframe' i]] Presionar tecla "Shift+F4" en Elemento <table> "Cta.mayor               *  ..."
+[DEBUG_FRAME] source.frame: name='itsframe1_20261113115307.4098370', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMTBfRVBVXzM1JTNhWTRGSVNVRk5jQnB1MDlBNGRUS0FQMDRRd2Q'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261113115307.4098370', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: click [iframe[name*='itsframe' i]] Botón
+[DEBUG_FRAME] source.frame: name='itsframe1_20261113115307.4098370', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMTBfRVBVXzM1JTNhWTRGSVNVRk5jQnB1MDlBNGRUS0FQMDRRd2Q'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261113115307.4098370', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: click [iframe[name*='itsframe' i]] Campo text "popupDialogInputField"
+[DEBUG_FRAME] source.frame: name='itsframe1_20261113115307.4098370', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMTBfRVBVXzM1JTNhWTRGSVNVRk5jQnB1MDlBNGRUS0FQMDRRd2Q'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261113115307.4098370', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: click [iframe[name*='itsframe' i]] Campo text "popupDialogInputField"
+[DEBUG_FRAME] source.frame: name='itsframe1_20261113115307.4098370', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMTBfRVBVXzM1JTNhWTRGSVNVRk5jQnB1MDlBNGRUS0FQMDRRd2Q'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261113115307.4098370', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: fill [iframe[name*='itsframe' i]] Campo text "popupDialogInputField"
+[DEBUG_FRAME] source.frame: name='itsframe1_20261113115307.4098370', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMTBfRVBVXzM1JTNhWTRGSVNVRk5jQnB1MDlBNGRUS0FQMDRRd2Q'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261113115307.4098370', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: fill [iframe[name*='itsframe' i]] Campo text "popupDialogInputField"
+[DEBUG_FRAME] source.frame: name='itsframe1_20261113115307.4098370', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMTBfRVBVXzM1JTNhWTRGSVNVRk5jQnB1MDlBNGRUS0FQMDRRd2Q'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261113115307.4098370', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: fill [iframe[name*='itsframe' i]] Campo text "popupDialogInputField"
+[DEBUG_FRAME] source.frame: name='itsframe1_20261113115307.4098370', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMTBfRVBVXzM1JTNhWTRGSVNVRk5jQnB1MDlBNGRUS0FQMDRRd2Q'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] source.frame: name='itsframe1_20261113115307.4098370', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMTBfRVBVXzM1JTNhWTRGSVNVRk5jQnB1MDlBNGRUS0FQMDRRd2Q'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261113115307.4098370', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: fill [iframe[name*='itsframe' i]] Campo text "popupDialogInputField"
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261113115307.4098370', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: fill [iframe[name*='itsframe' i]] Campo text "popupDialogInputField"
+[DEBUG_FRAME] source.frame: name='itsframe1_20261113115307.4098370', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMTBfRVBVXzM1JTNhWTRGSVNVRk5jQnB1MDlBNGRUS0FQMDRRd2Q'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261113115307.4098370', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: fill [iframe[name*='itsframe' i]] Campo text "popupDialogInputField"
+[DEBUG_FRAME] source.frame: name='itsframe1_20261113115307.4098370', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMTBfRVBVXzM1JTNhWTRGSVNVRk5jQnB1MDlBNGRUS0FQMDRRd2Q'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261113115307.4098370', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: fill [iframe[name*='itsframe' i]] Campo text "popupDialogInputField"
+[DEBUG_FRAME] source.frame: name='itsframe1_20261113115307.4098370', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMTBfRVBVXzM1JTNhWTRGSVNVRk5jQnB1MDlBNGRUS0FQMDRRd2Q'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261113115307.4098370', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: fill [iframe[name*='itsframe' i]] Campo text "popupDialogInputField"
+[DEBUG_FRAME] source.frame: name='itsframe1_20261113115307.4098370', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMTBfRVBVXzM1JTNhWTRGSVNVRk5jQnB1MDlBNGRUS0FQMDRRd2Q'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261113115307.4098370', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: fill [iframe[name*='itsframe' i]] Campo text "popupDialogInputField"
+[DEBUG_FRAME] source.frame: name='itsframe1_20261113115307.4098370', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMTBfRVBVXzM1JTNhWTRGSVNVRk5jQnB1MDlBNGRUS0FQMDRRd2Q'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261113115307.4098370', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: fill [iframe[name*='itsframe' i]] Campo text "popupDialogInputField"
+[DEBUG_FRAME] source.frame: name='itsframe1_20261113115307.4098370', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMTBfRVBVXzM1JTNhWTRGSVNVRk5jQnB1MDlBNGRUS0FQMDRRd2Q'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261113115307.4098370', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: fill [iframe[name*='itsframe' i]] Campo text "popupDialogInputField"
+[DEBUG_FRAME] source.frame: name='itsframe1_20261113115307.4098370', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMTBfRVBVXzM1JTNhWTRGSVNVRk5jQnB1MDlBNGRUS0FQMDRRd2Q'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261113115307.4098370', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: fill [iframe[name*='itsframe' i]] Campo text "popupDialogInputField"
+[DEBUG_FRAME] source.frame: name='itsframe1_20261113115307.4098370', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMTBfRVBVXzM1JTNhWTRGSVNVRk5jQnB1MDlBNGRUS0FQMDRRd2Q'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261113115307.4098370', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: fill [iframe[name*='itsframe' i]] Campo text "popupDialogInputField"
+[DEBUG_FRAME] source.frame: name='itsframe1_20261113115307.4098370', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMTBfRVBVXzM1JTNhWTRGSVNVRk5jQnB1MDlBNGRUS0FQMDRRd2Q'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261113115307.4098370', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: fill [iframe[name*='itsframe' i]] Campo text "popupDialogInputField"
+[DEBUG_FRAME] source.frame: name='itsframe1_20261113115307.4098370', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMTBfRVBVXzM1JTNhWTRGSVNVRk5jQnB1MDlBNGRUS0FQMDRRd2Q'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261113115307.4098370', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: fill [iframe[name*='itsframe' i]] Campo text "popupDialogInputField"
+[DEBUG_FRAME] source.frame: name='itsframe1_20261113115307.4098370', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMTBfRVBVXzM1JTNhWTRGSVNVRk5jQnB1MDlBNGRUS0FQMDRRd2Q'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261113115307.4098370', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: fill [iframe[name*='itsframe' i]] Campo text "popupDialogInputField"
+[DEBUG_FRAME] source.frame: name='itsframe1_20261113115307.4098370', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMTBfRVBVXzM1JTNhWTRGSVNVRk5jQnB1MDlBNGRUS0FQMDRRd2Q'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261113115307.4098370', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: fill [iframe[name*='itsframe' i]] Campo text "popupDialogInputField"
+[DEBUG_FRAME] source.frame: name='itsframe1_20261113115307.4098370', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMTBfRVBVXzM1JTNhWTRGSVNVRk5jQnB1MDlBNGRUS0FQMDRRd2Q'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261113115307.4098370', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: fill [iframe[name*='itsframe' i]] Campo text "popupDialogInputField"
+[DEBUG_FRAME] source.frame: name='itsframe1_20261113115307.4098370', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMTBfRVBVXzM1JTNhWTRGSVNVRk5jQnB1MDlBNGRUS0FQMDRRd2Q'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261113115307.4098370', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: fill [iframe[name*='itsframe' i]] Campo text "popupDialogInputField"
+[DEBUG_FRAME] source.frame: name='itsframe1_20261113115307.4098370', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMTBfRVBVXzM1JTNhWTRGSVNVRk5jQnB1MDlBNGRUS0FQMDRRd2Q'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] source.frame: name='itsframe1_20261113115307.4098370', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMTBfRVBVXzM1JTNhWTRGSVNVRk5jQnB1MDlBNGRUS0FQMDRRd2Q'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261113115307.4098370', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: key [iframe[name*='itsframe' i]] Presionar tecla "Shift+Backspace" en Campo text "popupDialogInputField"
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261113115307.4098370', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: fill [iframe[name*='itsframe' i]] Campo text "popupDialogInputField"
+[DEBUG_FRAME] source.frame: name='itsframe1_20261113115307.4098370', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMTBfRVBVXzM1JTNhWTRGSVNVRk5jQnB1MDlBNGRUS0FQMDRRd2Q'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261113115307.4098370', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: fill [iframe[name*='itsframe' i]] Campo text "popupDialogInputField"
+[DEBUG_FRAME] source.frame: name='itsframe1_20261113115307.4098370', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMTBfRVBVXzM1JTNhWTRGSVNVRk5jQnB1MDlBNGRUS0FQMDRRd2Q'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261113115307.4098370', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: fill [iframe[name*='itsframe' i]] Campo text "popupDialogInputField"
+[DEBUG_FRAME] source.frame: name='itsframe1_20261113115307.4098370', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMTBfRVBVXzM1JTNhWTRGSVNVRk5jQnB1MDlBNGRUS0FQMDRRd2Q'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261113115307.4098370', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: click [iframe[name*='itsframe' i]] Botón "OK"
+[DEBUG_FRAME] source.frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: True
+Callback registrar_accion: click Campo text "sap-user"
+[DEBUG_FRAME] source.frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: True
+Callback registrar_accion: fill Campo text "sap-user"
+[DEBUG_FRAME] source.frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: True
+Callback registrar_accion: click Campo password "sap-password"
+[DEBUG_FRAME] source.frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: True
+Callback registrar_accion: fill Campo password "sap-password"
+[DEBUG_FRAME] source.frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: True
+Callback registrar_accion: click Botón "Acceder al sistema Acceder ..."
+[DEBUG_FRAME] source.frame: name='itsframe1_20261217114915.9095720', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMDdfRVBVXzIwJTNhQXZGMy1Bc0V2ZTExemR5ZzBRWXpqQmdxMHQ'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261217114915.9095720', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: click [iframe[name*='itsframe' i]] Campo text "ToolbarOkCode"
+[DEBUG_FRAME] source.frame: name='itsframe1_20261217114915.9095720', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMDdfRVBVXzIwJTNhQXZGMy1Bc0V2ZTExemR5ZzBRWXpqQmdxMHQ'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261217114915.9095720', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: fill [iframe[name*='itsframe' i]] Campo text "ToolbarOkCode"
+[DEBUG_FRAME] source.frame: name='itsframe1_20261217114915.9095720', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMDdfRVBVXzIwJTNhQXZGMy1Bc0V2ZTExemR5ZzBRWXpqQmdxMHQ'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261217114915.9095720', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: key [iframe[name*='itsframe' i]] Presionar tecla "Enter" en Campo text "ToolbarOkCode"
+[DEBUG_FRAME] source.frame: name='itsframe1_20261217114915.9095720', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMDdfRVBVXzIwJTNhQXZGMy1Bc0V2ZTExemR5ZzBRWXpqQmdxMHQ'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261217114915.9095720', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: click [iframe[name*='itsframe' i]] Botón "Delimitaciones opcionales"
+[DEBUG_FRAME] source.frame: name='itsframe1_20261217114915.9095720', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMDdfRVBVXzIwJTNhQXZGMy1Bc0V2ZTExemR5ZzBRWXpqQmdxMHQ'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261217114915.9095720', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: click [iframe[name*='itsframe' i]] Botón
+[DEBUG_FRAME] source.frame: name='itsframe1_20261217114915.9095720', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMDdfRVBVXzIwJTNhQXZGMy1Bc0V2ZTExemR5ZzBRWXpqQmdxMHQ'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261217114915.9095720', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: click [iframe[name*='itsframe' i]] Campo text "tbl63[1,2]_c"
+[DEBUG_FRAME] source.frame: name='itsframe1_20261217114915.9095720', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMDdfRVBVXzIwJTNhQXZGMy1Bc0V2ZTExemR5ZzBRWXpqQmdxMHQ'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261217114915.9095720', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: fill [iframe[name*='itsframe' i]] Campo text "tbl63[1,2]_c"
+[DEBUG_FRAME] source.frame: name='itsframe1_20261217114915.9095720', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMDdfRVBVXzIwJTNhQXZGMy1Bc0V2ZTExemR5ZzBRWXpqQmdxMHQ'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261217114915.9095720', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: fill [iframe[name*='itsframe' i]] Campo text "tbl63[1,2]_c"
+[DEBUG_FRAME] source.frame: name='itsframe1_20261217114915.9095720', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMDdfRVBVXzIwJTNhQXZGMy1Bc0V2ZTExemR5ZzBRWXpqQmdxMHQ'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261217114915.9095720', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: click [iframe[name*='itsframe' i]] Botón
+[DEBUG_FRAME] source.frame: name='itsframe1_20261217114915.9095720', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMDdfRVBVXzIwJTNhQXZGMy1Bc0V2ZTExemR5ZzBRWXpqQmdxMHQ'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261217114915.9095720', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: click [iframe[name*='itsframe' i]] Botón
+[DEBUG_FRAME] source.frame: name='itsframe1_20261217114915.9095720', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMDdfRVBVXzIwJTNhQXZGMy1Bc0V2ZTExemR5ZzBRWXpqQmdxMHQ'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261217114915.9095720', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: click [iframe[name*='itsframe' i]] Campo text "tbl22[1,2]_c"
+[DEBUG_FRAME] source.frame: name='itsframe1_20261217114915.9095720', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMDdfRVBVXzIwJTNhQXZGMy1Bc0V2ZTExemR5ZzBRWXpqQmdxMHQ'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261217114915.9095720', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: fill [iframe[name*='itsframe' i]] Campo text "tbl22[1,2]_c"
+[DEBUG_FRAME] source.frame: name='itsframe1_20261217114915.9095720', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMDdfRVBVXzIwJTNhQXZGMy1Bc0V2ZTExemR5ZzBRWXpqQmdxMHQ'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261217114915.9095720', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: click [iframe[name*='itsframe' i]] Texto/Contenedor
+[DEBUG_FRAME] source.frame: name='itsframe1_20261217114915.9095720', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMDdfRVBVXzIwJTNhQXZGMy1Bc0V2ZTExemR5ZzBRWXpqQmdxMHQ'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261217114915.9095720', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: fill [iframe[name*='itsframe' i]] Campo text "tbl22[2,2]_c"
+[DEBUG_FRAME] source.frame: name='itsframe1_20261217114915.9095720', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMDdfRVBVXzIwJTNhQXZGMy1Bc0V2ZTExemR5ZzBRWXpqQmdxMHQ'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261217114915.9095720', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: click [iframe[name*='itsframe' i]] Texto/Contenedor
+[DEBUG_FRAME] source.frame: name='itsframe1_20261217114915.9095720', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMDdfRVBVXzIwJTNhQXZGMy1Bc0V2ZTExemR5ZzBRWXpqQmdxMHQ'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261217114915.9095720', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: fill [iframe[name*='itsframe' i]] Campo text "tbl22[3,2]_c"
+[DEBUG_FRAME] source.frame: name='itsframe1_20261217114915.9095720', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMDdfRVBVXzIwJTNhQXZGMy1Bc0V2ZTExemR5ZzBRWXpqQmdxMHQ'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261217114915.9095720', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: click [iframe[name*='itsframe' i]] Texto/Contenedor
+[DEBUG_FRAME] source.frame: name='itsframe1_20261217114915.9095720', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMDdfRVBVXzIwJTNhQXZGMy1Bc0V2ZTExemR5ZzBRWXpqQmdxMHQ'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261217114915.9095720', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: fill [iframe[name*='itsframe' i]] Campo text "tbl22[4,2]_c"
+[DEBUG_FRAME] source.frame: name='itsframe1_20261217114915.9095720', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMDdfRVBVXzIwJTNhQXZGMy1Bc0V2ZTExemR5ZzBRWXpqQmdxMHQ'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261217114915.9095720', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: click [iframe[name*='itsframe' i]] Botón
+[DEBUG_FRAME] source.frame: name='itsframe1_20261217114915.9095720', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMDdfRVBVXzIwJTNhQXZGMy1Bc0V2ZTExemR5ZzBRWXpqQmdxMHQ'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261217114915.9095720', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: click [iframe[name*='itsframe' i]] Campo text "M0:46:::12:34"
+[DEBUG_FRAME] source.frame: name='itsframe1_20261217114915.9095720', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMDdfRVBVXzIwJTNhQXZGMy1Bc0V2ZTExemR5ZzBRWXpqQmdxMHQ'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261217114915.9095720', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: fill [iframe[name*='itsframe' i]] Campo text "M0:46:::12:34"
+[DEBUG_FRAME] source.frame: name='itsframe1_20261217114915.9095720', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMDdfRVBVXzIwJTNhQXZGMy1Bc0V2ZTExemR5ZzBRWXpqQmdxMHQ'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261217114915.9095720', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: fill [iframe[name*='itsframe' i]] Campo text "M0:46:::12:34"
+[DEBUG_FRAME] source.frame: name='itsframe1_20261217114915.9095720', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMDdfRVBVXzIwJTNhQXZGMy1Bc0V2ZTExemR5ZzBRWXpqQmdxMHQ'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261217114915.9095720', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: fill [iframe[name*='itsframe' i]] Campo text "M0:46:::12:34"
+[DEBUG_FRAME] source.frame: name='itsframe1_20261217114915.9095720', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMDdfRVBVXzIwJTNhQXZGMy1Bc0V2ZTExemR5ZzBRWXpqQmdxMHQ'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261217114915.9095720', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: fill [iframe[name*='itsframe' i]] Campo text "M0:46:::12:34"
+[DEBUG_FRAME] source.frame: name='itsframe1_20261217114915.9095720', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMDdfRVBVXzIwJTNhQXZGMy1Bc0V2ZTExemR5ZzBRWXpqQmdxMHQ'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261217114915.9095720', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: click [iframe[name*='itsframe' i]] Botón "Ejecutar"
+[DEBUG_FRAME] source.frame: name='itsframe1_20261217114915.9095720', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMDdfRVBVXzIwJTNhQXZGMy1Bc0V2ZTExemR5ZzBRWXpqQmdxMHQ'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261217114915.9095720', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: click [iframe[name*='itsframe' i]] Elemento <table> "Cta.mayor               *  ..."
+[DEBUG_FRAME] source.frame: name='itsframe1_20261217114915.9095720', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMDdfRVBVXzIwJTNhQXZGMy1Bc0V2ZTExemR5ZzBRWXpqQmdxMHQ'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261217114915.9095720', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: key [iframe[name*='itsframe' i]] Presionar tecla "Shift+F4" en Elemento <table> "Cta.mayor               *  ..."
+[DEBUG_FRAME] source.frame: name='itsframe1_20261217114915.9095720', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMDdfRVBVXzIwJTNhQXZGMy1Bc0V2ZTExemR5ZzBRWXpqQmdxMHQ'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261217114915.9095720', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: click [iframe[name*='itsframe' i]] Botón
+[DEBUG_FRAME] source.frame: name='itsframe1_20261217114915.9095720', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMDdfRVBVXzIwJTNhQXZGMy1Bc0V2ZTExemR5ZzBRWXpqQmdxMHQ'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261217114915.9095720', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: click [iframe[name*='itsframe' i]] Botón "OK"
+[DEBUG_FRAME] source.frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: True
+Callback registrar_accion: click Campo text "sap-user"
+[DEBUG_FRAME] source.frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: True
+Callback registrar_accion: fill Campo text "sap-user"
+[DEBUG_FRAME] source.frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: True
+Callback registrar_accion: click Campo password "sap-password"
+[DEBUG_FRAME] source.frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: True
+Callback registrar_accion: fill Campo password "sap-password"
+[DEBUG_FRAME] source.frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: True
+Callback registrar_accion: click Botón "Acceder al sistema Acceder ..."
+[DEBUG_FRAME] source.frame: name='itsframe1_20261217115324.5850900', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMDdfRVBVXzIwJTNhQXZGM1dPakFBbUg3SGxFRFlUMkRZZzlCdTZ'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261217115324.5850900', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: click [iframe[name*='itsframe' i]] Campo text "ToolbarOkCode"
+[DEBUG_FRAME] source.frame: name='itsframe1_20261217115324.5850900', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMDdfRVBVXzIwJTNhQXZGM1dPakFBbUg3SGxFRFlUMkRZZzlCdTZ'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261217115324.5850900', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: fill [iframe[name*='itsframe' i]] Campo text "ToolbarOkCode"
+[DEBUG_FRAME] source.frame: name='itsframe1_20261217115324.5850900', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMDdfRVBVXzIwJTNhQXZGM1dPakFBbUg3SGxFRFlUMkRZZzlCdTZ'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261217115324.5850900', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: key [iframe[name*='itsframe' i]] Presionar tecla "Enter" en Campo text "ToolbarOkCode"
+[DEBUG_FRAME] source.frame: name='itsframe1_20261217115324.5850900', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMDdfRVBVXzIwJTNhQXZGM1dPakFBbUg3SGxFRFlUMkRZZzlCdTZ'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261217115324.5850900', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: click [iframe[name*='itsframe' i]] Botón "Delimitaciones opcionales"
+[DEBUG_FRAME] source.frame: name='itsframe1_20261217115324.5850900', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMDdfRVBVXzIwJTNhQXZGM1dPakFBbUg3SGxFRFlUMkRZZzlCdTZ'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261217115324.5850900', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: click [iframe[name*='itsframe' i]] Botón
+[DEBUG_FRAME] source.frame: name='itsframe1_20261217115324.5850900', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMDdfRVBVXzIwJTNhQXZGM1dPakFBbUg3SGxFRFlUMkRZZzlCdTZ'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261217115324.5850900', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: click [iframe[name*='itsframe' i]] Campo text "tbl42[1,2]_c"
+[DEBUG_FRAME] source.frame: name='itsframe1_20261217115324.5850900', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMDdfRVBVXzIwJTNhQXZGM1dPakFBbUg3SGxFRFlUMkRZZzlCdTZ'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261217115324.5850900', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: fill [iframe[name*='itsframe' i]] Campo text "tbl42[1,2]_c"
+[DEBUG_FRAME] source.frame: name='itsframe1_20261217115324.5850900', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMDdfRVBVXzIwJTNhQXZGM1dPakFBbUg3SGxFRFlUMkRZZzlCdTZ'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261217115324.5850900', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: fill [iframe[name*='itsframe' i]] Campo text "tbl42[1,2]_c"
+[DEBUG_FRAME] source.frame: name='itsframe1_20261217115324.5850900', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMDdfRVBVXzIwJTNhQXZGM1dPakFBbUg3SGxFRFlUMkRZZzlCdTZ'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261217115324.5850900', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: click [iframe[name*='itsframe' i]] Botón
+[DEBUG_FRAME] source.frame: name='itsframe1_20261217115324.5850900', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMDdfRVBVXzIwJTNhQXZGM1dPakFBbUg3SGxFRFlUMkRZZzlCdTZ'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261217115324.5850900', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: click [iframe[name*='itsframe' i]] Botón
+[DEBUG_FRAME] source.frame: name='itsframe1_20261217115324.5850900', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMDdfRVBVXzIwJTNhQXZGM1dPakFBbUg3SGxFRFlUMkRZZzlCdTZ'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261217115324.5850900', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: click [iframe[name*='itsframe' i]] Campo text "tbl22[1,2]_c"
+[DEBUG_FRAME] source.frame: name='itsframe1_20261217115324.5850900', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMDdfRVBVXzIwJTNhQXZGM1dPakFBbUg3SGxFRFlUMkRZZzlCdTZ'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261217115324.5850900', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: fill [iframe[name*='itsframe' i]] Campo text "tbl22[1,2]_c"
+[DEBUG_FRAME] source.frame: name='itsframe1_20261217115324.5850900', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMDdfRVBVXzIwJTNhQXZGM1dPakFBbUg3SGxFRFlUMkRZZzlCdTZ'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261217115324.5850900', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: click [iframe[name*='itsframe' i]] Texto/Contenedor
+[DEBUG_FRAME] source.frame: name='itsframe1_20261217115324.5850900', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMDdfRVBVXzIwJTNhQXZGM1dPakFBbUg3SGxFRFlUMkRZZzlCdTZ'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261217115324.5850900', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: fill [iframe[name*='itsframe' i]] Campo text "tbl22[2,2]_c"
+[DEBUG_FRAME] source.frame: name='itsframe1_20261217115324.5850900', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMDdfRVBVXzIwJTNhQXZGM1dPakFBbUg3SGxFRFlUMkRZZzlCdTZ'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261217115324.5850900', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: click [iframe[name*='itsframe' i]] Texto/Contenedor
+[DEBUG_FRAME] source.frame: name='itsframe1_20261217115324.5850900', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMDdfRVBVXzIwJTNhQXZGM1dPakFBbUg3SGxFRFlUMkRZZzlCdTZ'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261217115324.5850900', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: fill [iframe[name*='itsframe' i]] Campo text "tbl22[3,2]_c"
+[DEBUG_FRAME] source.frame: name='itsframe1_20261217115324.5850900', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMDdfRVBVXzIwJTNhQXZGM1dPakFBbUg3SGxFRFlUMkRZZzlCdTZ'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261217115324.5850900', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: click [iframe[name*='itsframe' i]] Texto/Contenedor
+[DEBUG_FRAME] source.frame: name='itsframe1_20261217115324.5850900', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMDdfRVBVXzIwJTNhQXZGM1dPakFBbUg3SGxFRFlUMkRZZzlCdTZ'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261217115324.5850900', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: fill [iframe[name*='itsframe' i]] Campo text "tbl22[4,2]_c"
+[DEBUG_FRAME] source.frame: name='itsframe1_20261217115324.5850900', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMDdfRVBVXzIwJTNhQXZGM1dPakFBbUg3SGxFRFlUMkRZZzlCdTZ'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261217115324.5850900', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: click [iframe[name*='itsframe' i]] Botón
+[DEBUG_FRAME] source.frame: name='itsframe1_20261217115324.5850900', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMDdfRVBVXzIwJTNhQXZGM1dPakFBbUg3SGxFRFlUMkRZZzlCdTZ'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261217115324.5850900', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: click [iframe[name*='itsframe' i]] Campo text "M0:46:::12:34"
+[DEBUG_FRAME] source.frame: name='itsframe1_20261217115324.5850900', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMDdfRVBVXzIwJTNhQXZGM1dPakFBbUg3SGxFRFlUMkRZZzlCdTZ'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261217115324.5850900', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: fill [iframe[name*='itsframe' i]] Campo text "M0:46:::12:34"
+[DEBUG_FRAME] source.frame: name='itsframe1_20261217115324.5850900', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMDdfRVBVXzIwJTNhQXZGM1dPakFBbUg3SGxFRFlUMkRZZzlCdTZ'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261217115324.5850900', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: fill [iframe[name*='itsframe' i]] Campo text "M0:46:::12:34"
+[DEBUG_FRAME] source.frame: name='itsframe1_20261217115324.5850900', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMDdfRVBVXzIwJTNhQXZGM1dPakFBbUg3SGxFRFlUMkRZZzlCdTZ'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261217115324.5850900', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: fill [iframe[name*='itsframe' i]] Campo text "M0:46:::12:34"
+[DEBUG_FRAME] source.frame: name='itsframe1_20261217115324.5850900', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMDdfRVBVXzIwJTNhQXZGM1dPakFBbUg3SGxFRFlUMkRZZzlCdTZ'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261217115324.5850900', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: fill [iframe[name*='itsframe' i]] Campo text "M0:46:::12:34"
+[DEBUG_FRAME] source.frame: name='itsframe1_20261217115324.5850900', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMDdfRVBVXzIwJTNhQXZGM1dPakFBbUg3SGxFRFlUMkRZZzlCdTZ'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261217115324.5850900', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: click [iframe[name*='itsframe' i]] Botón "Ejecutar"
+[DEBUG_FRAME] source.frame: name='itsframe1_20261217115324.5850900', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMDdfRVBVXzIwJTNhQXZGM1dPakFBbUg3SGxFRFlUMkRZZzlCdTZ'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261217115324.5850900', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: click [iframe[name*='itsframe' i]] Elemento <table> "Cta.mayor               *  ..."
+[DEBUG_FRAME] source.frame: name='itsframe1_20261217115324.5850900', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMDdfRVBVXzIwJTNhQXZGM1dPakFBbUg3SGxFRFlUMkRZZzlCdTZ'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261217115324.5850900', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: key [iframe[name*='itsframe' i]] Presionar tecla "Shift+F4" en Elemento <table> "Cta.mayor               *  ..."
+[DEBUG_FRAME] source.frame: name='itsframe1_20261217115324.5850900', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMDdfRVBVXzIwJTNhQXZGM1dPakFBbUg3SGxFRFlUMkRZZzlCdTZ'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261217115324.5850900', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: click [iframe[name*='itsframe' i]] Botón
+[DEBUG_FRAME] source.frame: name='itsframe1_20261217115324.5850900', url='https://webdisp11.claro.amx:8102/sap(cz1TSUQlM2FBTk9OJTNhQU1TUFJERUNDMDdfRVBVXzIwJTNhQXZGM1dPakFBbUg3SGxFRFlUMkRZZzlCdTZ'
+[DEBUG_FRAME] main_frame: name='', url='https://webdisp11.claro.amx:8102/sap/bc/gui/sap/its/webgui?sap-client=100&sap-language=ES'
+[DEBUG_FRAME] es_main_frame: False
+[DEBUG_FRAME] Encontrado iframe: id='ITSFRAME1', name='itsframe1_20261217115324.5850900', src='/sap/public/icmandir/its/ls/js/html/blank.html'
+Callback registrar_accion: click [iframe[name*='itsframe' i]] Botón "OK"
